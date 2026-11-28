@@ -52,10 +52,10 @@ labels, so a component cannot pass only because the document itself fits the vie
 
 ## Public address and evidence
 
-The current published address is `https://tcuzzo.github.io/`. Canonical URLs,
-share cards, robots and the sitemap use that address. No custom domain is
-configured in this source. Configure and verify domain ownership and DNS before
-adding a `CNAME` or changing the canonical address.
+The intended host is GitHub Pages at `https://tcuzzo.github.io/`. Canonical URLs,
+share cards, robots and the sitemap use that address. GitHub manages the hosting
+and HTTPS certificate. The project does not require a custom domain or a separate
+web server.
 
 The November VM results are pinned historical observations, not a current-branch
 status badge. The Hydra guide links current main-branch CI separately.
