@@ -1,0 +1,272 @@
+{
+  "schema": "hydra.public_vm_audit_summary.v1",
+  "observed_at_utc": "2026-11-28T14:00:47.635564+00:00",
+  "repository": "Tcuzzo/HydraAgent_public",
+  "pull_request": 70,
+  "status": "PASS",
+  "source_binding": {
+    "pr_head_sha": "2bb77eefe8a9a0875ad5174c6308ab621dd355cd",
+    "checked_out_merge_sha": "7ad2d58cfd601581dac27fe8abbc979a6289fcf3",
+    "receipt_source_commit": "7ad2d58cfd601581dac27fe8abbc979a6289fcf3",
+    "tree_sha": "34e91370d9e3bd21e22c61c82f75988f5e0d81ae",
+    "merge_parents": [
+      "21f546001e7fec76157e79118b3ec5ed9d6f0b5b",
+      "2bb77eefe8a9a0875ad5174c6308ab621dd355cd"
+    ],
+    "head_merge_and_locally_tested_tree_match": true,
+    "checkout_sha_observed_in_runner_log": "7ad2d58cfd601581dac27fe8abbc979a6289fcf3",
+    "receipt_matches_checkout": true,
+    "landed_commit_sha": "2cc9f9f2cb460071132fe6b2f9d15fa06afdc8e9",
+    "landed_tree_matches_tested_tree": true
+  },
+  "runs": [
+    {
+      "id": 46151584028,
+      "url": "https://github.com/Tcuzzo/HydraAgent_public/actions/runs/46151584028",
+      "event": "pull_request",
+      "head_sha": "2bb77eefe8a9a0875ad5174c6308ab621dd355cd",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-11-28T13:57:05Z"
+    },
+    {
+      "id": 46151583934,
+      "url": "https://github.com/Tcuzzo/HydraAgent_public/actions/runs/46151583934",
+      "event": "pull_request",
+      "head_sha": "2bb77eefe8a9a0875ad5174c6308ab621dd355cd",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-11-28T13:59:47Z"
+    },
+    {
+      "id": 46151565509,
+      "url": "https://github.com/Tcuzzo/HydraAgent_public/actions/runs/46151565509",
+      "event": "push",
+      "head_sha": "2bb77eefe8a9a0875ad5174c6308ab621dd355cd",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "updated_at": "2026-11-28T13:59:45Z"
+    }
+  ],
+  "jobs": {
+    "46151583934": [
+      {
+        "id": 140999176438,
+        "name": "ip/topology scan (private LAN IP leak)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176602,
+        "name": "secret scan (gitleaks)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176612,
+        "name": "unsafe-code scan (no pickle / eval-on-data)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176645,
+        "name": "installed package (Ubuntu 24.04 / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176673,
+        "name": "smoke (windows-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176696,
+        "name": "smoke (windows-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176701,
+        "name": "installed package (Ubuntu 24.04 / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176715,
+        "name": "smoke (macos-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176716,
+        "name": "smoke (ubuntu-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176721,
+        "name": "smoke (macos-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999176739,
+        "name": "smoke (ubuntu-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "46151565509": [
+      {
+        "id": 140999125446,
+        "name": "unsafe-code scan (no pickle / eval-on-data)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125644,
+        "name": "smoke (ubuntu-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125668,
+        "name": "ip/topology scan (private LAN IP leak)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125683,
+        "name": "smoke (macos-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125686,
+        "name": "installed package (Ubuntu 24.04 / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125688,
+        "name": "smoke (macos-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125693,
+        "name": "installed package (Ubuntu 24.04 / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125714,
+        "name": "secret scan (gitleaks)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125730,
+        "name": "smoke (windows-latest / py3.12)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125740,
+        "name": "smoke (ubuntu-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 140999125783,
+        "name": "smoke (windows-latest / py3.11)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "46151584028": [
+      {
+        "id": 140999176760,
+        "name": "installed wheel + real Qwen3 4B (Ubuntu VM)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15265872908,
+    "name": "live-model-vm-proof-46151584028",
+    "sha256": "84367672bbb08bae892d11a96b16497179b51376b7ad5c7f61c9533156cf18f6",
+    "github_digest": "sha256:84367672bbb08bae892d11a96b16497179b51376b7ad5c7f61c9533156cf18f6",
+    "digest_verified": true,
+    "expires_at": "2026-12-12T13:56:59Z"
+  },
+  "real_model_task": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama_version": {
+      "version": "0.40.18"
+    },
+    "context_tokens": 12288,
+    "reflex_enabled": false,
+    "inference_attempts": 1,
+    "inference_retries": 0,
+    "iterations": 3,
+    "tool_calls": 2,
+    "tool_sequence": [
+      "fs_write",
+      "fs_read"
+    ],
+    "tool_errors": [
+      null,
+      null
+    ],
+    "artifact_name": "proof.txt",
+    "artifact_bytes": 20,
+    "artifact_content": "hydra-live-model-ok\n",
+    "artifact_sha256": "30184b784f209244430367a5d0df6e91fb4c9ce9ca7299cf3fe2a66d9e9646ec",
+    "independent_archive_review_confirmed_content_hash_and_tool_results": true,
+    "halted_reason": "natural",
+    "final_response": "LIVE_PROOF_OK",
+    "provider_http_200_chat_receipts": 3,
+    "ask_seconds": 340.382,
+    "undo_in_separate_cli_process": true,
+    "undo_snapshots_restored": 1,
+    "checkpoint_stack_empty_after_undo": true,
+    "workspace_empty_after_undo": true,
+    "model_server_stopped": true,
+    "within_deadline": true
+  },
+  "package_integrity": {
+    "wheel_sha256": "0ea0a11f9f0857b63ce02e5c501817d0095f0aa010fddf5d76172b759b1bab71",
+    "package_file_count": 618,
+    "wheel_before_after_file_hashes_identical": true,
+    "all_package_file_hashes_match_locally_tested_candidate": true
+  },
+  "installation_check": {
+    "status": "PASS",
+    "process_checks": 18,
+    "all_expected_exit_codes_observed": true,
+    "model_transport": "deterministic local HTTP fixture"
+  },
+  "sandbox": {
+    "available": true,
+    "verified": true,
+    "host_network_control": true,
+    "host_write_control": true,
+    "network_isolated": true,
+    "exit_code": 1
+  },
+  "scope": "One real-model write/read/undo task on a fresh Ubuntu 24.04 GitHub-hosted VM, plus installed CLI integration and sandbox boundary checks.",
+  "limitations": [
+    "HYDRA_REFLEX=0; this run does not exercise or benchmark the optional System 1/reflex decision path.",
+    "Single task and model; no comparative intelligence, broad task-success rate, throughput, or long-running autonomy claim.",
+    "The installation verifier uses scripted model replies; real-model evidence comes from the separate Qwen task.",
+    "Independent audit inspected GitHub logs and verified artifact bytes, not an interactive guest console."
+  ],
+  "publication_note": "Sanitized audit summary of the linked GitHub run and independently inspected artifact; the raw Actions artifact has its own expiration date."
+}

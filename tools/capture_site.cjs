@@ -19,6 +19,7 @@ const targets = [
   { name: 'hydra-evidence', page: '/hydra/', anchor: '#verified' },
   { name: 'hydra-console', page: '/hydra/', anchor: '#console-output' },
   { name: 'research-evidence', page: '/research/', anchor: '#november-evidence' },
+  { name: 'research-current-vm', page: '/research/', anchor: '#november-28-verification' },
   { name: 'research-console', page: '/research/', anchor: '#console-evidence' },
 ];
 
