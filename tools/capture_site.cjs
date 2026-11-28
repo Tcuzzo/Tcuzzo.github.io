@@ -91,7 +91,7 @@ async function main() {
               return box.left < parent.left - 1 || box.right > parent.right + 1;
             }).map(card => card.querySelector('h3')?.textContent || 'Unnamed card');
           });
-          const labeledTables = location.pathname === '/hydra/' ? 'table' : '.system-one-table';
+          const labeledTables = 'table';
           const unlabeledCells = innerWidth <= 720
             ? [...document.querySelectorAll(labeledTables)].flatMap(table => {
               const headers = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
@@ -109,6 +109,18 @@ async function main() {
             title: document.title,
           };
         });
+        if (metrics.overflow) {
+          const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')]
+            .map(node => ({ node, rect: node.getBoundingClientRect() }))
+            .filter(({ rect }) => rect.width > 0 && (rect.right > innerWidth + 1 || rect.left < -1))
+            .slice(0, 30)
+            .map(({ node, rect }) => ({ tag: node.tagName, id: node.id, className: node.className,
+              left: rect.left, right: rect.right, width: rect.width })));
+          const screenshot = `site-review/${target.name}-${width}-overflow.png`;
+          await page.screenshot({ path: screenshot });
+          results.push({ ...metrics, target: target.name, screenshot, offenders, failures });
+          console.error(JSON.stringify({ target: target.name, width, offenders }));
+        }
         assert.equal(metrics.width, width);
         assert.equal(metrics.overflow, false, `${target.name} overflows at ${width}px`);
         assert.deepEqual(metrics.overflowingCards, [], `${target.name} cards exceed their grid at ${width}px`);
