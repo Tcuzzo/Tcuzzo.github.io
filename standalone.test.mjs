@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const privateContract = /HYDRA_BACKS_URL|BACKS_ENDPOINT|BACKS_DEPLOY_ROOT|\.env\.backs|backs-host|needle-url|\/api\/router\/|BACKS decision service|BACKS IDE Auto|Fleet asks/i;
 
-test('public Hydra prose, chart sources and rendered charts contain no private integration instructions', () => {
+test('public Hydra prose, charts and share-card source contain no private integration instructions', () => {
   for (const dir of ['hydra/charts', 'hydra/figures']) {
     for (const file of readdirSync(new URL(dir + '/', import.meta.url))) {
       if (!/\.(mmd|svg)$/.test(file)) continue;
@@ -12,6 +12,9 @@ test('public Hydra prose, chart sources and rendered charts contain no private i
     }
   }
   assert.doesNotMatch(read('hydra/index.html'), privateContract);
+  const shareCard = read('assets/og-card-hydra.html');
+  assert.doesNotMatch(shareCard, privateContract);
+  assert.doesNotMatch(shareCard, /Try the best rung|refused\? next rung|Role fallbacks/);
 });
 
 test('private routing is scoped to research with its own chart and source boundary', () => {

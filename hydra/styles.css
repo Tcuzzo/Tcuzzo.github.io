@@ -39,7 +39,8 @@ footer { margin-top: var(--s16); padding-top: var(--s4); border-top: var(--borde
 @media (max-width: 720px) {
   body { font-size: var(--font-mobile-body); }
   table, thead, tbody, tr, th, td { display: block; }
-  thead { display: none; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  td::before { content: attr(data-label); display: block; color: var(--cyan-dark); font-weight: 700; }
   td { border: 0; padding: var(--s1) 0; }
   tr { border-bottom: var(--border-hairline) solid var(--line); padding: var(--s3) 0; }
   figure { padding: var(--s3); }

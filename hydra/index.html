@@ -6,7 +6,7 @@
 <p class="kicker">03 / CODING &amp; OPERATIONS · HYDRAAGENT</p>
 <h1>How HydraAgent works</h1>
 <p class="deck">A plain-English guide for anyone, engineer or not: what Hydra needs, what each placeholder means, how a request travels, and what happens when a model says no.</p>
-<p class="note">Updated November 26, 2026. <a href="#verified">See the merged VM-installation work and its checks</a>, or <a href="#routing">follow model selection, tool policy and evidence</a>.</p>
+<p class="note">Updated November 28, 2026. <a href="#verified">See the merged VM-installation work and its checks</a>, or <a href="#routing">follow model selection, tool policy and evidence</a>.</p>
 </header>
 
 <h2 id="what">What Hydra is</h2>
@@ -18,30 +18,30 @@
 
 <h2 id="needs">What you need</h2>
 <h3>Required</h3>
-<table><thead><tr><th>What</th><th>Why</th></tr></thead><tbody>
-<tr><td><strong>Python 3.11 or newer</strong></td><td>Hydra is written in Python. Its supported runtime starts here.</td></tr>
-<tr><td>An isolated Python environment</td><td>Use <strong>pipx</strong> for the quickstart or a virtual environment for the <a href="https://github.com/Tcuzzo/HydraAgent_public/blob/main/docs/VM-INSTALL.md">VM installation</a>. This separates Python dependencies; operating-system sandboxing is a separate feature.</td></tr>
-<tr><td>One configured model source</td><td>Use local Ollama, a supported cloud provider with your own credentials, or the supported Codex CLI sign-in path. <code>hydra setup</code> provides configuration help. A model name in a file is not proof that the model is installed or available.</td></tr>
+<table><thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td data-label="What"><strong>Python 3.11 or newer</strong></td><td data-label="Why">Hydra is written in Python. Its supported runtime starts here.</td></tr>
+<tr><td data-label="What">An isolated Python environment</td><td data-label="Why">Use <strong>pipx</strong> for the quickstart or a virtual environment for the <a href="https://github.com/Tcuzzo/HydraAgent_public/blob/main/docs/VM-INSTALL.md">VM installation</a>. This separates Python dependencies; operating-system sandboxing is a separate feature.</td></tr>
+<tr><td data-label="What">One configured model source</td><td data-label="Why">Use local Ollama, a supported cloud provider with your own credentials, or the supported Codex CLI sign-in path. <code>hydra setup</code> provides configuration help. A model name in a file is not proof that the model is installed or available.</td></tr>
 </tbody></table>
 <h3>Optional</h3>
-<table><thead><tr><th>What</th><th>What it adds</th></tr></thead><tbody>
-<tr><td><strong>Ollama</strong></td><td>Runs downloaded models on your own computer. Local inference can work offline once the needed model is present. Configured cloud routes and network tools still need a connection.</td></tr>
-<tr><td>A <strong>GPU</strong></td><td>Can accelerate compatible local models. The selected model still has to fit the available hardware.</td></tr>
-<tr><td>A cloud model key</td><td>Access to your configured provider. Provider files default to <code>~/.hydraAgent/workspace/</code>; keep key-bearing files outside source control.</td></tr>
-<tr><td><strong>Bubblewrap</strong></td><td>Linux process isolation for checks that require an operating-system sandbox.</td></tr>
-<tr><td><strong>Telegram</strong></td><td>A phone interface to your own Hydra installation.</td></tr>
-<tr><td><strong>MCP</strong></td><td>Tool connections you configure for your task.</td></tr>
-<tr><td>Memory embeddings</td><td>Search past notes by meaning as well as exact words.</td></tr>
+<table><thead><tr><th scope="col">What</th><th scope="col">What it adds</th></tr></thead><tbody>
+<tr><td data-label="What"><strong>Ollama</strong></td><td data-label="What it adds">Runs downloaded models on your own computer. Local inference can work offline once the needed model is present. Configured cloud routes and network tools still need a connection.</td></tr>
+<tr><td data-label="What">A <strong>GPU</strong></td><td data-label="What it adds">Can accelerate compatible local models. The selected model still has to fit the available hardware.</td></tr>
+<tr><td data-label="What">A cloud model key</td><td data-label="What it adds">Access to your configured provider. Provider files default to <code>~/.hydraAgent/workspace/</code>; keep key-bearing files outside source control.</td></tr>
+<tr><td data-label="What"><strong>Bubblewrap</strong></td><td data-label="What it adds">Linux process isolation for checks that require an operating-system sandbox.</td></tr>
+<tr><td data-label="What"><strong>Telegram</strong></td><td data-label="What it adds">A phone interface to your own Hydra installation.</td></tr>
+<tr><td data-label="What"><strong>MCP</strong></td><td data-label="What it adds">Tool connections you configure for your task.</td></tr>
+<tr><td data-label="What">Memory embeddings</td><td data-label="What it adds">Search past notes by meaning as well as exact words.</td></tr>
 </tbody></table>
 <figure><img alt="Standalone setup map. Python and an isolated installation lead to Hydra. Choose local Ollama, a direct cloud provider, or Codex CLI sign-in. Optional additions are GPU acceleration, process sandboxing, Telegram, configured MCP tools and memory embeddings." src="figures/setup-map.svg"/><figcaption>One model connection is enough to start. Add tools and integrations only when you need them.</figcaption></figure>
 
 <h2 id="placeholders">Placeholders: values you supply</h2>
 <p>Angle brackets mark a value to replace, such as <code>&lt;your-model&gt;</code>. Replace the brackets too. Examples should help you configure your own machine without publishing anyone’s address or key.</p>
-<table><thead><tr><th>Placeholder</th><th>Meaning</th><th>Where it belongs</th></tr></thead><tbody>
-<tr><td><code>&lt;your-model&gt;</code></td><td>A model you have installed or can access.</td><td>Your model selection in setup or the command line.</td></tr>
-<tr><td><code>&lt;provider&gt;</code>, <code>&lt;model&gt;</code>, <code>&lt;family&gt;</code></td><td>A supported provider, a model name and its family for a configured role.</td><td>Your local role configuration, based on the repository’s example.</td></tr>
-<tr><td><code>&lt;base-url&gt;</code>, <code>&lt;key-env&gt;</code></td><td>Your selected model endpoint and the name of its key setting.</td><td>The relevant provider configuration. A key-setting name is not the secret value.</td></tr>
-<tr><td><code>&lt;workspace&gt;</code></td><td>The folder where you want Hydra to work.</td><td>Your task’s working directory and policy settings.</td></tr>
+<table><thead><tr><th scope="col">Placeholder</th><th scope="col">Meaning</th><th scope="col">Where it belongs</th></tr></thead><tbody>
+<tr><td data-label="Placeholder"><code>&lt;your-model&gt;</code></td><td data-label="Meaning">A model you have installed or can access.</td><td data-label="Where it belongs">Your model selection in setup or the command line.</td></tr>
+<tr><td data-label="Placeholder"><code>&lt;provider&gt;</code>, <code>&lt;model&gt;</code>, <code>&lt;family&gt;</code></td><td data-label="Meaning">A supported provider, a model name and its family for a configured role.</td><td data-label="Where it belongs">Your local role configuration, based on the repository’s example.</td></tr>
+<tr><td data-label="Placeholder"><code>&lt;base-url&gt;</code>, <code>&lt;key-env&gt;</code></td><td data-label="Meaning">Your selected model endpoint and the name of its key setting.</td><td data-label="Where it belongs">The relevant provider configuration. A key-setting name is not the secret value.</td></tr>
+<tr><td data-label="Placeholder"><code>&lt;workspace&gt;</code></td><td data-label="Meaning">The folder where you want Hydra to work.</td><td data-label="Where it belongs">Your task’s working directory and policy settings.</td></tr>
 </tbody></table>
 <p class="note">Use the <a href="https://github.com/Tcuzzo/HydraAgent_public/blob/main/QUICKSTART.md">current quickstart</a> for exact commands. <code>HYDRA_ENV_DIR</code> can change where provider files are read. Keep that location outside your repository when it contains keys.</p>
 
@@ -51,10 +51,10 @@
 
 <h2 id="routing">Models, decisions and tools</h2>
 <p>A <strong>role</strong> describes a job, such as planning or building. A configured provider and model perform that job. A <strong>typed decision</strong> is a narrower request with a defined answer format: choose an option, classify a request, or propose tool arguments.</p>
-<table><thead><tr><th>Part</th><th>Responsibility</th><th>What it does not establish</th></tr></thead><tbody>
-<tr><td>Model selection</td><td>Use the public agent’s own configured provider and model.</td><td>A configuration entry alone does not prove availability or successful inference.</td></tr>
-<tr><td>Typed decision</td><td>Ask an applicable configured local or direct cloud route and return its result to the caller.</td><td>A successful call does not prove the reply matches the requested format or grant permission to act.</td></tr>
-<tr><td>Tool policy and execution</td><td>Validate an action, apply your policy, run the permitted tool and retain its real result.</td><td>A model’s statement that it changed a file is not a file receipt.</td></tr>
+<table><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">What it does not establish</th></tr></thead><tbody>
+<tr><td data-label="Part">Model selection</td><td data-label="Responsibility">Use the public agent’s own configured provider and model.</td><td data-label="What it does not establish">A configuration entry alone does not prove availability or successful inference.</td></tr>
+<tr><td data-label="Part">Typed decision</td><td data-label="Responsibility">Ask an applicable configured local or direct cloud route and return its result to the caller.</td><td data-label="What it does not establish">A successful call does not prove the reply matches the requested format or grant permission to act.</td></tr>
+<tr><td data-label="Part">Tool policy and execution</td><td data-label="Responsibility">Validate an action, apply your policy, run the permitted tool and retain its real result.</td><td data-label="What it does not establish">A model’s statement that it changed a file is not a file receipt.</td></tr>
 </tbody></table>
 <figure class="narrow" id="routing-map"><img alt="A typed decision starts with the public agent's configuration. A local or direct cloud provider returns a result to the caller. Tool proposals separately pass argument validation and policy before a permitted tool runs and its actual result is recorded." src="figures/typed-routing.svg"/><figcaption>Provider selection, the caller’s checks and authority to run a tool are separate steps. <a href="figures/typed-routing.svg">Open the full-size chart</a>.</figcaption></figure>
 <p>The general decision transport can return text without enforcing the caller’s complete answer format. The caller must check what it needs; narrower tools can impose their own contracts. Tool arguments and policy are checked at the execution boundary. Check the actual provider, result and final task outcome instead of treating a successful request as proof of all three.</p>
@@ -66,13 +66,19 @@
 <p>A final answer is only one part of acceptance. A file task also needs the expected bytes on disk; a recovery claim needs the separate undo operation to succeed. The VM evidence below distinguishes those outcomes.</p>
 
 <h2 id="verified">What the November VM work proves</h2>
+<p class="note">Each result belongs to the revision named below. Later commits need their own checks. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/workflows/ci.yml?query=branch%3Amain">Check the current main-branch CI</a> before relying on a newer revision.</p>
+<h3 id="vm-20261128">November 28: fresh VM verification</h3>
+<p><a href="https://github.com/Tcuzzo/HydraAgent_public/pull/70">The public-surface repair</a> corrected unsupported showcase claims and passed all 11 CI jobs, including Linux, macOS and Windows on Python 3.11 and 3.12. The local candidate passed 4,042 tests with 19 skips. The landed source tree is the same tree used by the <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/46151584028">fresh real-model VM run</a>.</p>
+<p>On Ubuntu 24.04, the pinned Qwen3 4B model made two real tool calls across three turns: it wrote and read exactly 20 bytes, then returned <code>LIVE_PROOF_OK</code>. A separate CLI process undid the change and left an empty workspace and checkpoint stack. The ask took 340.382 seconds in one attempt, with no inference retry. All 618 package-file hashes matched the wheel and stayed unchanged. The installed CLI verifier also passed its 18 checks, and the sandbox blocked the protected host write and network probe.</p>
+<p><a href="../evidence/hydra-vm-2026-11-28.json">Download the verification summary</a> for the source identities, run links, artifact digest and measured scope. This proves one installed-agent task and recovery. The VM used <code>HYDRA_REFLEX=0</code>; it does not measure System 1, a broad task success rate or a speed advantage. The installation verifier's model replies were scripted; the Qwen task above used real inference.</p>
+<h3>Earlier measured runs</h3>
 <p><a href="https://github.com/Tcuzzo/HydraAgent_public/pull/67">Hydra pull request #67</a> merged on November 25, 2026, Eastern time. The merged source tree matches the tested candidate. The changes close first-run configuration defects, strengthen workspace and approval boundaries, preserve native execution receipts, and make file changes recoverable through real undo.</p>
-<table><thead><tr><th>Check</th><th>Observed result</th><th>Scope</th></tr></thead><tbody>
-<tr><td>Full Python suite</td><td>3,858 passed; 19 skipped</td><td>The frozen candidate’s local suite. Linux, macOS and Windows CI also passed on Python 3.11 and 3.12.</td></tr>
-<tr><td>Installed package on Ubuntu VMs</td><td>18 verifier checks per Python job, with required sandbox isolation</td><td>Fresh wheel installation, real CLI processes, edit, verification, memory, undo, denial and failure behavior. Model replies are scripted fixtures.</td></tr>
-<tr><td>A real local model</td><td>A 4B model wrote and read the requested file; a separate undo command removed it</td><td>One installed-wheel run on a CPU-only Linux host, about 217 seconds for the ask. This was a separate host check, not a model test inside the CI VM.</td></tr>
-<tr><td>Earlier standalone agent and real-model proof</td><td>PASS: exact 20-byte write/read, three natural model turns, final <code>LIVE_PROOF_OK</code>, then a separate successful undo</td><td>Ubuntu 24.04, Python 3.12 and the pinned Qwen3 4B model. That earlier proof tested revision <code>9174e563</code>. The ask took 258.084 seconds. All 602 recorded package hashes matched before and after the task. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/45758597267">Actual run and receipts</a>.</td></tr>
-<tr><td>Standalone agent with the console repair, same-tree repeat</td><td>PASS: 18 installation checks, exact 20-byte write/read, three natural turns, exact final marker, then separate undo and an empty workspace and checkpoint stack</td><td>Revision <code>a93d1e8</code>, tree <code>b2531f1</code>; 261.132 seconds. All 606 package-file hashes matched the exact source and the before/after inventories. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/45769533415">Final VM run and raw receipts</a>, independently checked.</td></tr>
+<table><thead><tr><th scope="col">Check</th><th scope="col">Observed result</th><th scope="col">Scope</th></tr></thead><tbody>
+<tr><td data-label="Check">Full Python suite</td><td data-label="Observed result">3,858 passed; 19 skipped</td><td data-label="Scope">The frozen candidate’s local suite. Linux, macOS and Windows CI also passed on Python 3.11 and 3.12.</td></tr>
+<tr><td data-label="Check">Installed package on Ubuntu VMs</td><td data-label="Observed result">18 verifier checks per Python job, with required sandbox isolation</td><td data-label="Scope">Fresh wheel installation, real CLI processes, edit, verification, memory, undo, denial and failure behavior. Model replies are scripted fixtures.</td></tr>
+<tr><td data-label="Check">A real local model</td><td data-label="Observed result">A 4B model wrote and read the requested file; a separate undo command removed it</td><td data-label="Scope">One installed-wheel run on a CPU-only Linux host, about 217 seconds for the ask. This was a separate host check, not a model test inside the CI VM.</td></tr>
+<tr><td data-label="Check">Earlier standalone agent and real-model proof</td><td data-label="Observed result">PASS: exact 20-byte write/read, three natural model turns, final <code>LIVE_PROOF_OK</code>, then a separate successful undo</td><td data-label="Scope">Ubuntu 24.04, Python 3.12 and the pinned Qwen3 4B model. That earlier proof tested revision <code>9174e563</code>. The ask took 258.084 seconds. All 602 recorded package hashes matched before and after the task. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/45758597267">Actual run and receipts</a>.</td></tr>
+<tr><td data-label="Check">Standalone agent with the console repair, same-tree repeat</td><td data-label="Observed result">PASS: 18 installation checks, exact 20-byte write/read, three natural turns, exact final marker, then separate undo and an empty workspace and checkpoint stack</td><td data-label="Scope">Revision <code>a93d1e8</code>, tree <code>b2531f1</code>; 261.132 seconds. All 606 package-file hashes matched the exact source and the before/after inventories. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/45769533415">Final VM run and raw receipts</a>, independently checked.</td></tr>
 </tbody></table>
 <p>The earlier VM and model rows above were separate experiments. The combined run joins installation, real inference, tool effects and recovery in one fresh VM. Those runs answer different questions. The combined run establishes that the tested standalone candidate and one specific model completed this task through the installed CLI. Other models, tasks and operator machines still need their own acceptance checks.</p>
 <p><a href="https://github.com/Tcuzzo/HydraAgent_public/pull/69">The standalone correction</a> also passed an independent 189-case review. It preserves an explicit model and keeps provider discovery, startup and fallback inside the selected configuration directory. The original combined VM attempt failed its exact-output check; <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/45750601942">that failure remains recorded</a>. The later passing run used the same strict acceptance checks.</p>

@@ -57,4 +57,5 @@ jobs:
             hydra/figures/*.svg
             site-review/*.png
             site-review/browser-checks.json
+            site-review/share-card-build.json
           if-no-files-found: error
