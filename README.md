@@ -44,9 +44,23 @@ Run `node --test *.test.mjs` from this directory. Serve this directory with any 
 
 The static-site workflow checks the committed files before rebuilding the charts,
 then checks the rebuilt site and requires the committed SVGs to match. It uses
-Mermaid CLI 11.17.1 and the runner's installed Chrome. Desktop and narrow-screen
+Mermaid CLI 11.17.1 and the runner's installed Chrome. Desktop, 390px and 320px
 captures of the changed sections are saved as a review artifact; they require
-visual review and are not a substitute for the content and privacy checks.
+visual review and are not a substitute for the content and privacy checks. The browser
+check also measures homepage cards inside their grid and checks visible mobile table
+labels, so a component cannot pass only because the document itself fits the viewport.
+
+## Public address and evidence
+
+The current published address is `https://tcuzzo.github.io/`. Canonical URLs,
+share cards, robots and the sitemap use that address. No custom domain is
+configured in this source. Configure and verify domain ownership and DNS before
+adding a `CNAME` or changing the canonical address.
+
+The November VM results are pinned historical observations, not a current-branch
+status badge. The Hydra guide links current main-branch CI separately.
+`public-repos.json` records the selected public project metadata checked on
+November 28, 2026, including OpenMontage’s current upstream repository.
 
 ## Publish
 

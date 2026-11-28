@@ -20,7 +20,7 @@ test('bottom directory has every inventoried public repo and upstream fork credi
     assert.equal(repo.private,false);
     assert.ok(footer.includes(`href="${repo.html_url}"`), repo.name);
   }
-  assert.ok(footer.includes('href="https://github.com/calesthio/OpenMontage"'));
+  assert.ok(footer.includes('href="https://github.com/OpenMontageInc/OpenMontage"'));
   assert.match(footer,/Fork/);
   assert.ok(footer.includes('href="https://github.com/Tcuzzo/tcuzzo.github.io"'));
 });
