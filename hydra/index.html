@@ -6,7 +6,7 @@
 <p class="kicker">03 / CODING &amp; OPERATIONS · HYDRAAGENT</p>
 <h1>How HydraAgent works</h1>
 <p class="deck">A plain-English guide for anyone, engineer or not: what Hydra needs, what each placeholder means, how a request travels, and what happens when a model says no.</p>
-<p class="note">Updated November 28, 2026. <a href="#verified">See the merged VM-installation work and its checks</a>, or <a href="#routing">follow model selection, tool policy and evidence</a>.</p>
+<p class="note">Updated December 13, 2026. <a href="#verified">See the v1.0.0 release and pinned VM verification record</a>, or <a href="#routing">follow model selection, tool policy and evidence</a>.</p>
 </header>
 
 <h2 id="what">What Hydra is</h2>
@@ -65,8 +65,10 @@
 <figure class="narrow"><img alt="Hydra sends a request to the configured model. A proposed tool action passes argument checks and policy before execution. A failed model request is recorded. A configured applicable fallback may be tried within the task budget. Without one, or when the budget is exhausted, the task ends with the actual failure. Tool results are recorded separately from model responses." src="figures/failure-flow.svg"/><figcaption>Fallback stays inside your public configuration and the task’s limits. A failed action must remain visible.</figcaption></figure>
 <p>A final answer is only one part of acceptance. A file task also needs the expected bytes on disk; a recovery claim needs the separate undo operation to succeed. The VM evidence below distinguishes those outcomes.</p>
 
-<h2 id="verified">What the November VM work proves</h2>
-<p class="note">Each result belongs to the revision named below. Later commits need their own checks. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/workflows/ci.yml?query=branch%3Amain">Check the current main-branch CI</a> before relying on a newer revision.</p>
+<h2 id="verified">What v1.0.0 and the VM verification prove</h2>
+<p class="note">Each result belongs to the tag or revision named below. Later commits need their own checks. <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/workflows/ci.yml?query=branch%3Amain">Check the current main-branch CI</a> before relying on a newer revision.</p>
+<h3 id="v1-20261213">December 13: v1.0.0 release, hardened deny policy and 4,100+ green tests</h3>
+<p>Public HydraAgent reached <a href="https://github.com/Tcuzzo/HydraAgent_public/releases/tag/v1.0.0"><strong>v1.0.0</strong></a> on December 13, 2026. The release hardens <code>--approval-policy deny</code> so unapproved file or shell actions fail closed instead of slipping past policy, ships a plain-English <code>hydra status</code> health check and aligned core skills, verifies clean fresh-install behavior from a pristine environment, and carries more than 4,100 passing tests with zero lint errors. The pinned November 28 real-model VM record below remains preserved as its own historical evidence class rather than being overwritten by a newer tag.</p>
 <h3 id="vm-20261128">November 28: fresh VM verification</h3>
 <p><a href="https://github.com/Tcuzzo/HydraAgent_public/pull/70">The public-surface repair</a> corrected unsupported showcase claims and passed all 11 CI jobs, including Linux, macOS and Windows on Python 3.11 and 3.12. The local candidate passed 4,042 tests with 19 skips. The landed source tree is the same tree used by the <a href="https://github.com/Tcuzzo/HydraAgent_public/actions/runs/46151584028">fresh real-model VM run</a>.</p>
 <p>On Ubuntu 24.04, the pinned Qwen3 4B model made two real tool calls across three turns: it wrote and read exactly 20 bytes, then returned <code>LIVE_PROOF_OK</code>. A separate CLI process undid the change and left an empty workspace and checkpoint stack. The ask took 340.382 seconds in one attempt, with no inference retry. All 618 package-file hashes matched the wheel and stayed unchanged. The installed CLI verifier also passed its 18 checks, and the sandbox blocked the protected host write and network probe.</p>
