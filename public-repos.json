@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-13",
   "owner": "Tcuzzo",
   "repositories": [
     {
@@ -27,7 +27,7 @@
     {
       "archived": false,
       "default_branch": "main",
-      "description": "Hydra \u2014 a local, no-frills autonomous coding & ops agent you run on your own machine. Bring your own model (local Ollama or cloud), a clear approval-based safety model, memory, skills, and an optional Telegram remote. MIT.",
+      "description": "Hydra v1.0.0 \u2014 a local, no-frills autonomous coding & ops agent you run on your own machine. Bring your own model (local Ollama or cloud), hardened --approval-policy deny safety model, clean fresh-install verification, 4,100+ green tests, memory, skills, and an optional Telegram remote. MIT.",
       "fork": false,
       "has_pages": false,
       "homepage": "https://tcuzzo.github.io/",

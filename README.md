@@ -20,8 +20,13 @@ regenerated SVGs with any chart change.
 
 The November 25, 2026 update adds the source-reviewed Kev/Jev/Needle role router,
 distinguishes it from the adaptive completion router, and links Hydra's merged
-VM-installation evidence. The research paper retains its 24 original figures and
-dates the new source review separately from its September live captures. Native
+VM-installation evidence. The December 13, 2026 update adds the Pack and
+symbolic-prose convergence framing, a plain-English five-layer Knowledge Graph
+explanation, an honest security and Twingate Zero Trust Network Access overview,
+date-verified December build proof (Forge Mini-IDE, 3-GPU tandem execution,
+Money Man v3 stratified calibration, clean-room FLIP / HOLD counterfactual
+checks, and HydraAgent v1.0.0), and three fresh sanitized guest-mode captures of
+the live BACKS frontend while preserving the 25-figure paper contract. Native
 BACKS and CuzzoClaw health is not inferred from public CI or static diagrams.
 
 ## The Reflex Seam diagram
@@ -60,7 +65,7 @@ web server.
 The November VM results are pinned historical observations, not a current-branch
 status badge. The Hydra guide links current main-branch CI separately.
 `public-repos.json` records the selected public project metadata checked on
-November 28, 2026, including OpenMontage’s current upstream repository.
+December 13, 2026, including HydraAgent v1.0.0 and OpenMontage’s current upstream repository.
 
 ## Publish
 
