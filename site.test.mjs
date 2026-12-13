@@ -84,3 +84,12 @@ test('hydra explainer ships static flow charts, plain-English placeholders and n
   assert.match(card,/href="hydra\/"[^>]*>How Hydra works/);
   assert.match(read('sitemap.xml'),/<loc>https:\/\/tcuzzo\.github\.io\/hydra\/<\/loc>/);
 });
+test('illustrated novella is linked from research and home, static, and uses only live crew art', () => {
+  const h=read('novel/index.html');
+  assert.match(read('research/index.html'),/href="\.\.\/novel\/"/);
+  assert.match(read('index.html'),/href="novel\/"/);
+  assert.doesNotMatch(h,/<script\b|<iframe\b|<form\b|file:\/\/|\/(?:opt|home|mnt)\//i);
+  assert.doesNotMatch(h,/\b(?:192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)\b/);
+  assert.equal((h.match(/<section class="chapter"/g)||[]).length,32);
+  for(const match of h.matchAll(/<img[^>]*src="([^"]+)"/g))assert.ok(existsSync(new URL('novel/'+match[1],import.meta.url)),match[1]);
+});
