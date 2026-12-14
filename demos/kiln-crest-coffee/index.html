@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiln and Crest Coffee Roasters | Small-Batch Coffee Roasted in Seattle</title>
+  <meta name="description" content="Kiln and Crest Coffee Roasters. Small-batch single-origin coffees, a neighborhood tasting bar, and a roast curve you can taste. Seattle roastery and cafe.">
+  <meta property="og:title" content="Kiln and Crest Coffee Roasters">
+  <meta property="og:description" content="Small-batch single-origin coffees, a neighborhood tasting bar, and a roast curve you can taste. Seattle roastery and cafe.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/hero-pourover.jpg">
+  <meta property="og:url" content="https://kilnandcrest.example">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#roasts" class="skip-link">Skip to roasts</a>
+
+  <header class="site-nav" id="nav" role="banner">
+    <a href="#top" class="brand" aria-label="Kiln and Crest home">
+      <span class="brand-mark">K<span class="amp">&amp;</span>C</span>
+      <span class="brand-text">Kiln &amp; Crest</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="#roasts">Roasts</a>
+      <a href="#brew">Brew Guide</a>
+      <a href="#tasting">Tasting Bar</a>
+      <a href="#story">Story</a>
+    </nav>
+    <button class="bag-btn" id="bag-btn" type="button" aria-label="Open bag">
+      <span class="bag-label">Bag</span>
+      <span class="bag-count" id="bag-count-nav">(0)</span>
+    </button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <a href="#roasts" class="drawer-link">Roasts</a>
+    <a href="#brew" class="drawer-link">Brew Guide</a>
+    <a href="#tasting" class="drawer-link">Tasting Bar</a>
+    <a href="#story" class="drawer-link">Story</a>
+    <a href="#visit" class="drawer-link">Visit</a>
+  </nav>
+
+  <main id="top">
+
+    <header class="hero" aria-label="Welcome">
+      <span class="hero-text">
+        <p class="section-label">Seattle Roastery, Est. 2019</p>
+        <h1 class="hero-headline">Coffee with a<br>roast curve you<br>can taste.</h1>
+        <p class="hero-sub">We roast in small batches on a 1958 Probat drum, rest every lot
+        for seven days, and cup each one before it reaches a shelf. Single-origin
+        filters, balanced espresso, and a tasting bar that opens at six.</p>
+        <p class="hero-actions">
+          <a href="#roasts" class="btn-primary">Shop the roasts</a>
+          <a href="#brew" class="btn-ghost">Brew guide</a>
+        </p>
+        <dl class="hero-stats">
+          <dt>12</dt>
+          <dd>origins this year</dd>
+          <dt>7 days</dt>
+          <dd>resting window</dd>
+          <dt>340g</dt>
+          <dd>every bag</dd>
+        </dl>
+      </span>
+      <figure class="hero-photo">
+        <img src="assets/photos/hero-pourover.jpg" alt="Hands pouring water over a V60 dripper on a wooden counter" width="720" height="460" loading="eager">
+        <figcaption>Morning pour, V60, 94 degrees Celsius, 22g in.</figcaption>
+      </figure>
+    </header>
+
+    <section class="roasts" id="roasts" aria-label="Single-origin roasts">
+      <header class="section-head">
+        <p class="section-label">The lineup</p>
+        <h2>House Espresso &amp; Single-Origin Roasts</h2>
+        <p class="section-lede">Six coffees on the shelf this week. Filter roasts for clarity,
+        espresso roasts for body, and a Swiss Water decaf that actually cups clean.
+        Every bag is 340g, roasted to order, and shipped within four hours of the drum.</p>
+      </header>
+
+      <figure class="roast-feature">
+        <img src="assets/photos/espresso-pull.jpg" alt="Naked portafilter extracting espresso into a ceramic cup" width="640" height="640" loading="lazy">
+        <figcaption class="roast-feature-text">
+          <p class="section-label">House Espresso</p>
+          <h3>Dark honey, cocoa nib, dried cherry.</h3>
+          <p>Our house blend pulls a 28-second double with a honey-blonde crema. Two origins, one rest, built for milk drinks and straight shots alike.</p>
+        </figcaption>
+      </figure>
+
+      <ul class="filter-bar" role="tablist" aria-label="Filter roasts by category">
+        <li><button class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" type="button">All</button></li>
+        <li><button class="filter-pill" data-filter="light" role="tab" aria-selected="false" type="button">Filter / Light</button></li>
+        <li><button class="filter-pill" data-filter="espresso" role="tab" aria-selected="false" type="button">Espresso</button></li>
+        <li><button class="filter-pill" data-filter="decaf" role="tab" aria-selected="false" type="button">Decaf &amp; Cold</button></li>
+      </ul>
+
+      <ul class="roast-grid" id="roast-grid" aria-live="polite"></ul>
+    </section>
+
+    <section class="story-band" id="story" aria-label="Roasting story">
+      <figure class="story-photo">
+        <img src="assets/photos/roasted-beans.jpg" alt="Freshly roasted coffee beans cooling in a tray, varied browns" width="720" height="405" loading="lazy">
+        <figcaption>First crack complete, beans cooling on the tryer tray.</figcaption>
+      </figure>
+      <header class="story-text">
+        <p class="section-label">The roast curve</p>
+        <h2>Small-Batch Roasting on a 1958 Probat</h2>
+        <p class="section-lede">We log every curve by hand. The drum tells you when to back off
+        the gas and when to ride the ramp. Here is the profile for our house
+        espresso, charted from charge to drop.</p>
+        <dl class="roast-specs">
+          <dt>Charge temp</dt>
+          <dd>196 degrees Celsius</dd>
+          <dt>First crack</dt>
+          <dd>9:40 at 198 degrees</dd>
+          <dt>Drop time</dt>
+          <dd>11:20 at 207 degrees</dd>
+          <dt>Development</dt>
+          <dd>1:40 (14.5%)</dd>
+          <dt>Resting window</dt>
+          <dd>7 days off-roast</dd>
+          <dt>Batch size</dt>
+          <dd>5kg per drum</dd>
+        </dl>
+      </header>
+    </section>
+
+    <form class="brew-guide" id="brew" aria-label="Brew ratio calculator">
+      <header class="section-head">
+        <p class="section-label">Brew guide</p>
+        <h2>Interactive Brew Ratio Calculator</h2>
+        <p class="section-lede">Pick a method, dial in your dose, and read the exact water,
+        grind, temperature, and time for a balanced cup. Built for the home bar
+        who wants consistency, not guesswork.</p>
+      </header>
+
+      <div class="brew-calc">
+        <fieldset class="brew-controls">
+          <legend class="visually-hidden">Brew method and dose</legend>
+          <div class="method-grid">
+            <label class="method-card">
+              <input type="radio" name="method" value="v60" checked>
+              <span class="method-name">V60 Pour-Over</span>
+              <span class="method-ratio">1:16 ratio</span>
+            </label>
+            <label class="method-card">
+              <input type="radio" name="method" value="espresso">
+              <span class="method-name">Espresso</span>
+              <span class="method-ratio">1:2 ratio</span>
+            </label>
+            <label class="method-card">
+              <input type="radio" name="method" value="kyoto">
+              <span class="method-name">Kyoto Cold Drip</span>
+              <span class="method-ratio">1:15 ratio</span>
+            </label>
+            <label class="method-card">
+              <input type="radio" name="method" value="french">
+              <span class="method-name">French Press</span>
+              <span class="method-ratio">1:15 ratio</span>
+            </label>
+          </div>
+
+          <p class="dose-slider">
+            <label for="dose-slider">Coffee dose</label>
+            <span class="dose-row">
+              <input type="range" id="dose-slider" min="15" max="60" value="22" step="1" aria-label="Coffee dose in grams">
+              <output for="dose-slider" class="dose-output" id="dose-output">22g</output>
+            </span>
+            <span class="dose-ticks"><span>15g</span><span>30g</span><span>45g</span><span>60g</span></span>
+          </p>
+        </fieldset>
+
+        <output class="brew-results" id="brew-results" aria-live="polite">
+          <dl class="result-grid">
+            <dt>Coffee</dt>
+            <dd class="result-big" id="r-coffee">22g</dd>
+            <dt>Water</dt>
+            <dd class="result-big" id="r-water">352ml</dd>
+            <dt>Grind</dt>
+            <dd class="result-mid" id="r-grind">Medium-fine</dd>
+            <dt>Temperature</dt>
+            <dd class="result-mid" id="r-temp">94 C</dd>
+            <dt>Total time</dt>
+            <dd class="result-mid" id="r-time">3:00</dd>
+            <dt>Yield</dt>
+            <dd class="result-big" id="r-yield">~340ml</dd>
+          </dl>
+        </output>
+      </div>
+    </form>
+
+    <section class="tasting-bar" id="tasting" aria-label="Tasting bar menu">
+      <header class="section-head">
+        <p class="section-label">The bar</p>
+        <h2>Tasting Bar Menu &amp; Morning Pour</h2>
+        <p class="section-lede">Walk in, sit down, cup something. The tasting bar opens at six
+        with a rotating flight and a full espresso menu. No laptop campers after
+        ten, just coffee and conversation.</p>
+      </header>
+
+      <ul class="bar-grid">
+        <li class="bar-feature">
+          <figure class="bar-feature-photo">
+            <img src="assets/photos/latte-art.jpg" alt="Barista pouring latte art, rosetta pattern in crema" width="640" height="480" loading="lazy">
+          </figure>
+          <p class="bar-feature-body">
+            <strong class="bar-feature-title">Morning Pour</strong>
+            Drip of the day, flat white, cortado, and a batch-brew flight for the curious. Milk steamed on a three-group Sanremo, poured by a barista who will talk origin if you ask.
+          </p>
+          <ul class="bar-menu">
+            <li><span>Batch brew</span><span class="bar-price">$4</span></li>
+            <li><span>V60 hand-pour</span><span class="bar-price">$5.5</span></li>
+            <li><span>Flat white</span><span class="bar-price">$5</span></li>
+            <li><span>Cortado</span><span class="bar-price">$4.5</span></li>
+            <li><span>Tasting flight (3 cups)</span><span class="bar-price">$12</span></li>
+          </ul>
+        </li>
+        <li class="bar-feature">
+          <figure class="bar-feature-photo">
+            <img src="assets/photos/cold-drip.jpg" alt="Glass Kyoto cold drip tower, amber liquid collecting below" width="640" height="480" loading="lazy">
+          </figure>
+          <p class="bar-feature-body">
+            <strong class="bar-feature-title">Slow Kyoto Cold Drip</strong>
+            Eight hours of cold water through a single origin, one drop at a time. We run two towers behind the bar. Sweet, clean, and low-acid. Served neat over a single large cube.
+          </p>
+          <ul class="bar-menu">
+            <li><span>Kyoto cold drip, 6oz</span><span class="bar-price">$6</span></li>
+            <li><span>Kyoto cold drip, 10oz</span><span class="bar-price">$8</span></li>
+            <li><span>Cold drip float (vanilla)</span><span class="bar-price">$7.5</span></li>
+            <li><span>Growler, 32oz to go</span><span class="bar-price">$18</span></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <address class="visit" id="visit">
+      <figure class="visit-photo">
+        <img src="assets/photos/cafe-interior.jpg" alt="Warm coffee bar interior with barista at counter" width="720" height="690" loading="lazy">
+        <figcaption>The roastery bar, 7th avenue, Seattle.</figcaption>
+      </figure>
+      <span class="visit-text">
+        <p class="section-label">Come in</p>
+        <h2>Visit the Roastery &amp; Tasting Bar</h2>
+        <p class="open-badge" id="open-badge" aria-live="polite">
+          <span class="badge-dot" id="badge-dot"></span>
+          <span id="badge-text">Checking hours</span>
+        </p>
+        <dl class="visit-info">
+          <dt>Address</dt>
+          <dd>1842 7th Avenue, Seattle, WA 98101</dd>
+          <dt>Hours</dt>
+          <dd>Mon to Fri: 6am to 6pm<br>Sat to Sun: 7am to 5pm</dd>
+          <dt>Phone</dt>
+          <dd>(206) 555-0148</dd>
+          <dt>Neighborhood</dt>
+          <dd>Queen Anne, three blocks north of the Counterbalance. Street parking on 7th, bike rack out front.</dd>
+        </dl>
+        <p class="map-note">Map: we are on the east side of 7th, between Denny Way and John Street. Look for the green awning and the roasting chimney.</p>
+      </span>
+    </address>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-name">Kiln &amp; Crest Coffee Roasters</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#roasts">Roasts</a>
+      <a href="#brew">Brew guide</a>
+      <a href="#tasting">Tasting bar</a>
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <p class="footer-line">Seattle, WA. Roasted since 2019.</p>
+    <p class="footer-meta">All photos licensed CC BY-SA. No stock imagery on this site.</p>
+  </footer>
+
+  <aside class="bag-drawer" id="bag-drawer" aria-hidden="true" aria-label="Your bag">
+    <header class="drawer-head">
+      <h2>Your bag</h2>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close bag">Close</button>
+    </header>
+    <div class="drawer-body" id="drawer-body"></div>
+    <footer class="drawer-foot" id="drawer-foot"></footer>
+  </aside>
+
+  <script src="app.js" defer>
+    // Kiln and Crest app
+  </script>
+</body>
+</html>

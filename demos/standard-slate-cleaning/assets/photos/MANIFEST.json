@@ -1,0 +1,32 @@
+[
+  {
+    "file": "assets/photos/hero-kitchen.jpg",
+    "bytes": 283081,
+    "desc": "Bright sunlit white-cabinet kitchen island and vaulted ceiling"
+  },
+  {
+    "file": "assets/photos/kitchen-detail.jpg",
+    "bytes": 280473,
+    "desc": "Sleek white cabinetry and spotless modern kitchen counter"
+  },
+  {
+    "file": "assets/photos/bedroom-clean.jpg",
+    "bytes": 224545,
+    "desc": "Crisp white minimalist bedroom with soft natural light"
+  },
+  {
+    "file": "assets/photos/bathroom-sparkle.jpg",
+    "bytes": 362235,
+    "desc": "Spotless architectural resort-grade bathroom vanity and stone"
+  },
+  {
+    "file": "assets/photos/office-conference.jpg",
+    "bytes": 339881,
+    "desc": "Clean commercial conference room and glass interior"
+  },
+  {
+    "file": "assets/photos/commercial-lobby.jpg",
+    "bytes": 707080,
+    "desc": "Spotless commercial lobby and polished marble floors"
+  }
+]

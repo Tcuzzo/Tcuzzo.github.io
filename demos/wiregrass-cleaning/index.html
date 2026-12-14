@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiregrass Cleaning Co. | Veteran-Owned Home &amp; Office Cleaning in Georgia</title>
+  <meta name="description" content="Veteran-owned residential and commercial cleaning in Georgia. Flat prices, a plain-English agreement with no fine print, and a 60% deposit that holds your date.">
+  <meta name="theme-color" content="#0A2540">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-kitchen.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <p class="utility-item">
+        <span class="chip chip-vet">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.6l-5.3 2.7 1.1-5.8L3.5 9.4l5.9-.8Z" fill="currentColor"/></svg>
+          Veteran-owned
+        </span>
+        <span class="utility-area">Serving <span data-bind="serviceArea">metro Atlanta and the counties around it</span></span>
+      </p>
+      <p class="utility-item utility-contact">
+        <span class="utility-hours" data-bind="hours">Mon–Sat, 7:30 AM – 6:00 PM</span>
+        <a class="phone-link" href="tel:+14045550100" data-bind="phone">(404) 555-0100</a>
+        <span class="placeholder-tag" data-placeholder="phone">placeholder</span>
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Wiregrass Cleaning Co. — home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 2.5 20 5.5v6c0 5-3.4 8.8-8 10.3C7.4 20.3 4 16.5 4 11.5v-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M12 6.9l1.29 3.72 3.94.08-3.14 2.38 1.14 3.77L12 14.6l-3.23 2.25 1.14-3.77-3.14-2.38 3.94-.08Z" fill="var(--gold-500)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" data-bind="businessName">Wiregrass Cleaning Co.</span>
+          <span class="brand-sub">Homes &amp; workplaces · Georgia</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-label">Menu</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#rates">Services &amp; Rates</a></li>
+          <li><a class="nav-link" href="#calculator">Deposit Calculator</a></li>
+          <li><a class="nav-link" href="#contract">Contract</a></li>
+          <li><a class="btn btn-primary btn-sm" href="#book">Book a cleaning</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <p class="noscript-note container">This site uses JavaScript for prices, the deposit calculator, signing and booking. Please call <span data-bind="phone">(404) 555-0100</span> and we will take care of you.</p>
+  </noscript>
+
+  <main id="main">
+
+    <!-- ================= HOME ================= -->
+    <section class="view" id="home" data-view="home" aria-labelledby="home-title">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Veteran-owned · Georgia</p>
+          <h1 id="home-title">A clean home or workplace, done right the first time.</h1>
+          <p class="lead">You get a flat price before we start, a plain-English agreement with no fine print, and a 60% deposit that holds your date. The other 40% is due after the walkthrough.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#book">Book a cleaning</a>
+            <a class="btn btn-secondary" href="#rates">See prices</a>
+          </div>
+          <ul class="trust-list">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed and insured</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Background-checked cleaners</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Supplies and equipment included</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No long-term contracts</li>
+          </ul>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/img/hero-kitchen.jpg" alt="A bright, clean kitchen and dining area after a home cleaning" width="1920" height="1282" fetchpriority="high" decoding="async">
+          <figcaption class="hero-price-card">
+            <span class="hpc-label">Example · <span data-bind="exampleLabel">3 bed / 2 bath, standard clean</span></span>
+            <span class="hpc-price" data-bind="exampleTotal">$180</span>
+            <span class="hpc-split">
+              <span><b data-bind="exampleDeposit">$108</b> deposit to book</span>
+              <span><b data-bind="exampleBalance">$72</b> after the walkthrough</span>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="promises" aria-label="Our promises">
+        <div class="container">
+          <ul class="promise-grid">
+            <li class="promise">
+              <h2>Flat written price</h2>
+              <p>You see the whole price before you sign. It does not change at the door.</p>
+            </li>
+            <li class="promise">
+              <h2>60% deposit, 40% after</h2>
+              <p>The deposit holds your date. The balance is due only when the work is done.</p>
+            </li>
+            <li class="promise">
+              <h2>24-hour guarantee</h2>
+              <p>If we miss something, tell us within a day. We come back and fix it free.</p>
+            </li>
+            <li class="promise">
+              <h2>Same people each visit</h2>
+              <p>You get the same cleaner or crew, not a new face every time.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">What we clean</p>
+            <h2 id="services-title">Homes, workplaces, and the jobs in between</h2>
+          </div>
+          <ul class="card-grid">
+            <li class="service-card">
+              <figure class="card-media"><img src="assets/img/kitchen-cabinets.jpg" alt="A cleaner wiping kitchen cabinet fronts in a bright home" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+              <div class="card-body">
+                <h3>Home cleaning</h3>
+                <p>Standard, deep, and move-in or move-out cleans for houses, apartments, and condos.</p>
+                <p class="card-price">From <b data-bind="homeFrom">$120</b> per visit</p>
+                <a class="link-arrow" href="#rates">See home prices</a>
+              </div>
+            </li>
+            <li class="service-card">
+              <figure class="card-media"><img src="assets/img/restroom.jpg" alt="Two cleaners in safety vests sanitizing restroom sinks in a commercial building" width="1920" height="1281" loading="lazy" decoding="async"></figure>
+              <div class="card-body">
+                <h3>Offices and commercial</h3>
+                <p>Recurring cleaning for offices, shops, clinics, and property managers, priced by square footage.</p>
+                <p class="card-price">From <b data-bind="comFrom">$95</b> per visit</p>
+                <a class="link-arrow" href="#rates">See commercial prices</a>
+              </div>
+            </li>
+            <li class="service-card">
+              <figure class="card-media"><img src="assets/img/window-cleaning.jpg" alt="A cleaner washing the inside of a home window with a cloth and spray cleaner" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+              <div class="card-body">
+                <h3>Specialty work</h3>
+                <p>Windows, carpets, hard-floor strip and wax, post-construction cleanup, and pressure washing.</p>
+                <p class="card-price">Priced by the job</p>
+                <a class="link-arrow" href="#calculator">Price a specialty job</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="standard" aria-labelledby="standard-title">
+        <div class="container standard-grid">
+          <figure class="standard-media"><img src="assets/img/table-gloves.jpg" alt="A cleaner wearing gloves and smiling while wiping a table in a bright room" width="1280" height="1920" loading="lazy" decoding="async"></figure>
+          <div class="standard-copy">
+            <p class="eyebrow eyebrow-light">Veteran-owned</p>
+            <h2 id="standard-title">The standard came from the service.</h2>
+            <p><span data-bind="businessName">Wiregrass Cleaning Co.</span> is owned and run by a United States military veteran. The habits are the ones that mattered in uniform: show up on time, check your own work, fix what is wrong, and leave the place better than you found it.</p>
+            <p>We do not put that on a billboard. We put it into the checklist.</p>
+            <ul class="standard-list">
+              <li>On time, or we call before you have to ask.</li>
+              <li>A room-by-room checklist, marked off before we leave.</li>
+              <li>Nobody leaves until the walkthrough is done.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="rooms-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Room by room</p>
+            <h2 id="rooms-title">What a standard clean covers</h2>
+          </div>
+          <ul class="room-grid">
+            <li class="room-card">
+              <figure class="room-media"><img src="assets/img/countertop.jpg" alt="Gloved hands wiping a kitchen countertop with a spray cleaner" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+              <h3>Kitchen</h3>
+              <p>Counters, sink, stovetop, appliance fronts, microwave, cabinet fronts, floors.</p>
+            </li>
+            <li class="room-card">
+              <figure class="room-media"><img src="assets/img/bathroom.jpg" alt="A spotless bathroom with a glass shower, clean sink, and tidy counter" width="1920" height="1282" loading="lazy" decoding="async"></figure>
+              <h3>Bathrooms</h3>
+              <p>Toilets, tubs, showers, sinks, mirrors, fixtures, floors.</p>
+            </li>
+            <li class="room-card">
+              <figure class="room-media"><img src="assets/img/living-room.jpg" alt="A cleaner wiping a coffee table in a sunlit living room" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+              <h3>Living areas and bedrooms</h3>
+              <p>Dusting, vacuuming, mopping, beds made, trash emptied.</p>
+            </li>
+            <li class="room-card">
+              <figure class="room-media"><img src="assets/img/vacuum-living.jpg" alt="A cleaner vacuuming the floor of a modern living room" width="1920" height="1280" loading="lazy" decoding="async"></figure>
+              <h3>Floors and entryways</h3>
+              <p>Vacuumed carpets and rugs, mopped hard floors, wiped door handles and switches.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="steps-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2 id="steps-title">Four steps, no surprises</h2>
+          </div>
+          <ol class="step-grid">
+            <li class="step"><span class="step-num">1</span><h3>Price it</h3><p>Use the calculator to see your total, the 60% deposit, and the 40% balance.</p></li>
+            <li class="step"><span class="step-num">2</span><h3>Sign it</h3><p>Read the agreement. It is one page in plain English. Sign with your name.</p></li>
+            <li class="step"><span class="step-num">3</span><h3>Pick your date</h3><p>Book a time online. We confirm within one business day and send a secure link for the deposit.</p></li>
+            <li class="step"><span class="step-num">4</span><h3>Walk through, then pay</h3><p>We clean, we walk the space with you, and you pay the other 40%.</p></li>
+          </ol>
+          <div class="cta-band">
+            <div>
+              <h2>Ready for a clean you do not have to check?</h2>
+              <p>Price it in a minute, or call and talk to the owner.</p>
+            </div>
+            <div class="button-row">
+              <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+              <a class="btn btn-secondary" href="tel:+14045550100" data-bind="phone">(404) 555-0100</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= RATES ================= -->
+    <section class="view" id="rates" data-view="rates" aria-labelledby="rates-title" hidden>
+      <header class="page-head">
+        <div class="container">
+          <p class="eyebrow">Services &amp; rates</p>
+          <h1 id="rates-title">Flat prices you can read in a minute</h1>
+          <p class="lead">Every price below is the whole price for a normal home or workplace. Supplies, equipment, and travel inside our service area are included. The “typical Georgia range” column shows what insured professional cleaners charge across the state, so you can compare.</p>
+        </div>
+      </header>
+
+      <div class="container rates-body">
+        <section class="rates-block" aria-labelledby="res-h">
+          <h2 id="res-h">Home cleaning</h2>
+          <p>One price per visit, based on the size of your home. No hourly billing, no surprise add-ons.</p>
+          <div class="table-wrap">
+            <table class="rate-table">
+              <caption>Home cleaning prices for one visit</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Home size</th>
+                  <th scope="col">Standard clean</th>
+                  <th scope="col">Deep clean</th>
+                  <th scope="col">Move-in / move-out</th>
+                  <th scope="col">Typical Georgia range, standard</th>
+                </tr>
+              </thead>
+              <tbody id="res-rate-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Each extra bathroom beyond the size shown adds <span data-bind="extraBathNote">$22 standard, $35 deep, $40 move-in/out</span>. Homes that are heavily cluttered or have not been cleaned in a year get a custom flat quote in writing before you sign.</p>
+        </section>
+
+        <section class="rates-block" aria-labelledby="include-h">
+          <h2 id="include-h">What each home clean includes</h2>
+          <div class="include-grid">
+            <div class="include-card">
+              <h3>Standard clean</h3>
+              <ul class="check-list" id="scope-standard"></ul>
+            </div>
+            <div class="include-card">
+              <h3>Deep clean</h3>
+              <p class="include-sub">Everything in the standard clean, plus:</p>
+              <ul class="check-list" id="scope-deep"></ul>
+            </div>
+            <div class="include-card">
+              <h3>Move-in / move-out</h3>
+              <p class="include-sub">Everything in the deep clean, plus:</p>
+              <ul class="check-list" id="scope-move"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="rates-block" aria-labelledby="freq-h">
+          <h2 id="freq-h">Recurring service discount</h2>
+          <p>The discount applies to the base clean on every visit. You can pause, change, or stop at any time. There is no contract term.</p>
+          <div class="table-wrap table-wrap-narrow">
+            <table class="rate-table">
+              <caption>Discounts for recurring home cleaning</caption>
+              <thead>
+                <tr><th scope="col">How often</th><th scope="col">Discount</th><th scope="col">Visits per month</th></tr>
+              </thead>
+              <tbody id="freq-rate-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rates-block" aria-labelledby="addon-h">
+          <h2 id="addon-h">Home add-ons</h2>
+          <p>Add any of these to a standard, deep, or move clean. Typical Georgia range for add-ons: <span data-bind="addonRange">$25–$60</span>.</p>
+          <ul class="addon-grid" id="addon-list"></ul>
+        </section>
+
+        <section class="rates-block" aria-labelledby="com-h">
+          <h2 id="com-h">Offices and commercial</h2>
+          <p>Commercial cleaning is priced by square footage and how often we come. The more often we clean, the lower the price per visit. A solo cleaner or a crew of two or three costs the same; a bigger crew only shortens the time on site.</p>
+          <div class="table-wrap">
+            <table class="rate-table">
+              <caption>Commercial cleaning price per square foot, per visit</caption>
+              <thead>
+                <tr><th scope="col">How often</th><th scope="col">Our price</th><th scope="col">Typical Georgia range</th><th scope="col">Visits per month</th></tr>
+              </thead>
+              <tbody id="com-rate-body"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Minimum visit: <b data-bind="comMin">$95</b>. Medical and dental offices add <b data-bind="medicalPct">35%</b> for exam-room disinfection. Each restroom adds <b data-bind="restroomPrice">$14</b> per visit for sanitizing and restocking; paper supplies are billed at cost. <span id="com-example"></span></p>
+          <h3 class="sub-h">Specialty commercial work</h3>
+          <div class="table-wrap">
+            <table class="rate-table">
+              <caption>Specialty commercial services</caption>
+              <thead>
+                <tr><th scope="col">Service</th><th scope="col">Our price</th><th scope="col">Typical Georgia range</th></tr>
+              </thead>
+              <tbody id="spec-rate-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="rates-block" aria-labelledby="faq-h">
+          <h2 id="faq-h">Common questions</h2>
+          <div class="faq-list">
+            <details class="faq">
+              <summary>Do I need to be home?</summary>
+              <p>No. Most customers give us a lockbox or door code. If you are away, we text you when we lock up. If you are home, we do the walkthrough together.</p>
+            </details>
+            <details class="faq">
+              <summary>Do you bring supplies?</summary>
+              <p>Yes. We bring everything, including a HEPA vacuum. If you want us to use a specific product, leave it out and we will use it.</p>
+            </details>
+            <details class="faq">
+              <summary>How do I pay?</summary>
+              <p>A 60% deposit when you book holds the date. The other 40% is due after the walkthrough. We take card, bank transfer, check, or cash.</p>
+            </details>
+            <details class="faq">
+              <summary>Are you insured?</summary>
+              <p>Yes. We carry liability insurance and workers’ compensation for every cleaner. We will send the certificate before the first visit.</p>
+            </details>
+            <details class="faq">
+              <summary>What about pets?</summary>
+              <p>Pets are fine. Tell us their names and any rooms to skip. We keep doors closed and never let a pet out.</p>
+            </details>
+            <details class="faq">
+              <summary>What if my home does not fit the table?</summary>
+              <p>You get a custom flat quote in writing before you sign. We never start work at an open-ended hourly rate.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="cta-band">
+          <div>
+            <h2>Want your exact number?</h2>
+            <p>The calculator shows your total, your deposit, and your balance.</p>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+            <a class="btn btn-secondary" href="#book">Book a cleaning</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALCULATOR ================= -->
+    <section class="view" id="calculator" data-view="calculator" aria-labelledby="calc-title" hidden>
+      <header class="page-head">
+        <div class="container">
+          <p class="eyebrow">Deposit calculator</p>
+          <h1 id="calc-title">See your price, your deposit, and your balance</h1>
+          <p class="lead">Change anything below and the numbers update as you go. The 60% deposit holds your date. The 40% balance is due after the walkthrough.</p>
+        </div>
+      </header>
+
+      <div class="container calc-layout">
+        <form class="calc-form card" id="calc-form" novalidate>
+          <fieldset class="field-group">
+            <legend>What are we cleaning?</legend>
+            <div class="choice-row">
+              <label class="choice-card"><input type="radio" name="propertyType" value="home" checked><span class="choice-title">Home</span><span class="choice-note">House, apartment, or condo</span></label>
+              <label class="choice-card"><input type="radio" name="propertyType" value="commercial"><span class="choice-title">Workplace</span><span class="choice-note">Office, shop, clinic, or building</span></label>
+            </div>
+          </fieldset>
+
+          <div id="calc-home" class="calc-panel">
+            <fieldset class="field-group">
+              <legend>Home details</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="home-size">Home size</label>
+                  <select id="home-size" name="size"></select>
+                </div>
+                <div class="field">
+                  <label for="home-service">Type of clean</label>
+                  <select id="home-service" name="service"></select>
+                </div>
+                <div class="field">
+                  <label for="home-baths">Extra bathrooms</label>
+                  <input id="home-baths" name="extraBaths" type="number" inputmode="numeric" min="0" max="6" step="1" value="0" aria-describedby="home-baths-hint">
+                  <p class="field-hint" id="home-baths-hint">Bathrooms beyond the size above.</p>
+                </div>
+                <div class="field">
+                  <label for="home-frequency">How often</label>
+                  <select id="home-frequency" name="frequency"></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>Add-ons <span class="legend-note">(optional)</span></legend>
+              <div class="check-grid" id="home-addons"></div>
+            </fieldset>
+          </div>
+
+          <div id="calc-commercial" class="calc-panel" hidden>
+            <fieldset class="field-group">
+              <legend>Workplace details</legend>
+              <div class="field">
+                <label for="com-sqft">Square footage to clean</label>
+                <div class="range-row">
+                  <input id="com-sqft" name="sqft" type="range" min="500" max="15000" step="250" value="2500" aria-describedby="com-sqft-out">
+                  <output id="com-sqft-out" for="com-sqft">2,500 sq ft</output>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="com-space">Type of space</label>
+                  <select id="com-space" name="space"></select>
+                </div>
+                <div class="field">
+                  <label for="com-frequency">How often</label>
+                  <select id="com-frequency" name="comFrequency"></select>
+                </div>
+                <div class="field">
+                  <label for="com-restrooms">Restrooms</label>
+                  <input id="com-restrooms" name="restrooms" type="number" inputmode="numeric" min="0" max="20" step="1" value="0">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="field-group">
+              <legend>Specialty work <span class="legend-note">(optional)</span></legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="com-floor">Strip and wax floors (sq ft)</label>
+                  <input id="com-floor" name="floorSqft" type="number" inputmode="numeric" min="0" max="30000" step="100" value="0">
+                </div>
+                <div class="field">
+                  <label for="com-carpet">Carpet cleaning (sq ft)</label>
+                  <input id="com-carpet" name="carpetSqft" type="number" inputmode="numeric" min="0" max="30000" step="100" value="0">
+                </div>
+                <div class="field">
+                  <label for="com-panes">Windows (number of panes)</label>
+                  <input id="com-panes" name="panes" type="number" inputmode="numeric" min="0" max="500" step="1" value="0">
+                </div>
+              </div>
+              <p class="field-hint">Specialty work is a one-time charge, added to the first visit only.</p>
+            </fieldset>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Who cleans</legend>
+            <div class="choice-row choice-row-3" id="crew-choices"></div>
+            <p class="field-hint">The price is the same for a solo cleaner or a crew. A crew only shortens the time on site.</p>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="reset" id="calc-reset">Reset to defaults</button>
+          </div>
+        </form>
+
+        <aside class="quote-panel card" aria-labelledby="quote-title">
+          <h2 id="quote-title">Your price</h2>
+          <p class="quote-kind" id="quote-kind"></p>
+          <ul class="quote-lines" id="quote-lines"></ul>
+          <div class="split-bar" role="img" id="split-bar" aria-label="Payment split: 60 percent deposit, 40 percent balance">
+            <span class="split-deposit" id="split-deposit"><b>60%</b> deposit</span>
+            <span class="split-balance" id="split-balance"><b>40%</b> balance</span>
+          </div>
+          <dl class="quote-totals" aria-live="polite" aria-atomic="true">
+            <div class="qt-row qt-total"><dt>Total per visit</dt><dd id="quote-total">$0</dd></div>
+            <div class="qt-row qt-deposit"><dt>Deposit due to book <span class="qt-pct">60%</span></dt><dd id="quote-deposit">$0</dd></div>
+            <div class="qt-row qt-balance"><dt>Balance after the walkthrough <span class="qt-pct">40%</span></dt><dd id="quote-balance">$0</dd></div>
+            <div class="qt-row"><dt>Time on site</dt><dd id="quote-time">—</dd></div>
+            <div class="qt-row" id="quote-monthly-row" hidden><dt>About this much per month</dt><dd id="quote-monthly">—</dd></div>
+          </dl>
+          <p class="quote-note" id="quote-note"></p>
+          <div class="button-stack">
+            <a class="btn btn-primary" href="#contract" id="calc-to-contract">Use this price in the contract</a>
+            <a class="btn btn-secondary" href="#book" id="calc-to-book">Book this date</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CONTRACT ================= -->
+    <section class="view" id="contract" data-view="contract" aria-labelledby="contract-title" hidden>
+      <header class="page-head">
+        <div class="container">
+          <p class="eyebrow">Service agreement</p>
+          <h1 id="contract-title">The whole agreement, in plain English</h1>
+          <p class="lead">This page is the entire contract. There is no fine print and nothing hidden anywhere else. Read it, then sign at the bottom.</p>
+        </div>
+      </header>
+
+      <div class="container contract-layout">
+        <article class="contract-doc card" id="contract-doc">
+          <div class="contract-summary">
+            <h2>Your job at a glance</h2>
+            <dl class="summary-list" id="contract-summary"></dl>
+            <p class="summary-edit"><a href="#calculator">Change the price or the service</a></p>
+          </div>
+
+          <ol class="terms" id="contract-terms">
+            <li>
+              <h2>Who this is between</h2>
+              <p>This agreement is between <span data-bind="businessName">Wiregrass Cleaning Co.</span> (us) and the person who signs below (you). We will clean the address you give us, on the date and time you book.</p>
+            </li>
+            <li>
+              <h2>What we will do</h2>
+              <div id="contract-scope"></div>
+            </li>
+            <li>
+              <h2>What we will not do</h2>
+              <ul class="plain-list">
+                <li>We do not move heavy furniture or appliances.</li>
+                <li>We do not climb ladders taller than 6 feet.</li>
+                <li>We do not clean outside windows above the ground floor.</li>
+                <li>We do not handle mold, sewage, pests, needles, or chemical spills.</li>
+                <li>We do not organize, throw away, or pack your personal items.</li>
+                <li>We do not take photos inside your home or workplace.</li>
+              </ul>
+            </li>
+            <li>
+              <h2>Price</h2>
+              <p>The total for this job is <b id="term-total">$0</b> per visit. That price includes supplies, equipment, and travel inside our service area. If anything would add to the price, we tell you first and get your OK in writing. No surprise charges.</p>
+            </li>
+            <li>
+              <h2>Payment</h2>
+              <p>You pay a 60% deposit of <b id="term-deposit">$0</b> to hold the date. You pay the other 40%, <b id="term-balance">$0</b>, after the walkthrough, when the work is done. We take card, bank transfer, check, or cash.</p>
+            </li>
+            <li>
+              <h2>Rescheduling and cancelling</h2>
+              <p>Tell us at least 48 hours ahead and we will move your date for free or refund your deposit in full. With less than 48 hours’ notice, the deposit becomes a credit good for 90 days. If we ever have to cancel, you get the full deposit back.</p>
+            </li>
+            <li>
+              <h2>Our guarantee</h2>
+              <p>If we miss something, tell us within 24 hours. We come back and fix it at no charge. If we cannot fix it, we refund the 40% balance for that visit.</p>
+            </li>
+            <li>
+              <h2>Damage and insurance</h2>
+              <p>We carry liability insurance. If we damage something, we tell you the same day. We repair it, replace it, or pay for it. You do not sign away any rights.</p>
+            </li>
+            <li>
+              <h2>Access and privacy</h2>
+              <p>You tell us how to get in: someone home, a lockbox, a door code, or a key. We lock up when we leave. We keep your codes and keys private. We do not sell or share your name, address, phone, or email.</p>
+            </li>
+            <li>
+              <h2>Unsafe conditions</h2>
+              <p>If we find unsafe conditions, such as strong chemicals, biohazards, or no power or water, we stop and call you. We reschedule at no charge. If we cannot reschedule, we refund your deposit.</p>
+            </li>
+            <li>
+              <h2>Changes</h2>
+              <p>Any change to the work or the price is agreed in writing, by email or text, before we do it. You can stop at any time. There is no auto-renewal and no cancellation fee.</p>
+            </li>
+            <li>
+              <h2>The whole agreement</h2>
+              <p>This page is the entire agreement. There is no fine print. Nothing is on the back of anything. Georgia law applies.</p>
+            </li>
+          </ol>
+
+          <section class="sign-area" id="sign-area" aria-labelledby="sign-title">
+            <h2 id="sign-title">Sign the agreement</h2>
+            <p class="sign-note">Under the federal ESIGN Act and Georgia’s Uniform Electronic Transactions Act (O.C.G.A. § 10-12-1), an electronic signature counts as a signature.</p>
+
+            <form id="sign-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="sign-name">Your full legal name <span class="req">(required)</span></label>
+                  <input id="sign-name" name="signName" type="text" autocomplete="name" required aria-describedby="sign-name-error">
+                  <p class="field-error" id="sign-name-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="sign-email">Email for your copy <span class="req">(required)</span></label>
+                  <input id="sign-email" name="signEmail" type="email" autocomplete="email" required aria-describedby="sign-email-error">
+                  <p class="field-error" id="sign-email-error" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label" id="sig-pad-label">Draw your signature <span class="legend-note">(optional — your typed name is enough)</span></span>
+                <div class="sig-pad-wrap">
+                  <canvas id="sig-canvas" class="sig-canvas" width="600" height="180" role="img" aria-labelledby="sig-pad-label" aria-describedby="sig-pad-hint"></canvas>
+                </div>
+                <div class="sig-pad-actions">
+                  <p class="field-hint" id="sig-pad-hint">Use a mouse, finger, or stylus. <button class="link-button" type="button" id="sig-clear">Clear the drawing</button></p>
+                </div>
+              </div>
+
+              <div class="sig-preview">
+                <span class="sig-preview-label">Your signature</span>
+                <span class="sig-preview-value" id="sig-preview">Your name</span>
+              </div>
+
+              <label class="check-row">
+                <input id="sign-agree" name="signAgree" type="checkbox" required aria-describedby="sign-agree-error">
+                <span>I have read all 12 sections and I agree to them.</span>
+              </label>
+              <p class="field-error" id="sign-agree-error" hidden></p>
+
+              <div class="button-row">
+                <button class="btn btn-primary" type="submit" id="sign-submit">Sign the agreement</button>
+              </div>
+            </form>
+
+            <div class="signed-record" id="signed-record" hidden>
+              <p class="signed-badge">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Signed
+              </p>
+              <h3>Your agreement is signed</h3>
+              <dl class="summary-list">
+                <div><dt>Signed by</dt><dd id="signed-name"></dd></div>
+                <div><dt>Date and time</dt><dd id="signed-at"></dd></div>
+                <div><dt>Reference</dt><dd id="signed-ref"></dd></div>
+                <div><dt>Signature</dt><dd id="signed-method"></dd></div>
+              </dl>
+              <div class="button-row no-print">
+                <button class="btn btn-primary" type="button" id="signed-download">Download signed copy</button>
+                <button class="btn btn-secondary" type="button" id="signed-print">Print</button>
+                <button class="btn btn-ghost" type="button" id="signed-reset">Sign again</button>
+              </div>
+              <p class="button-row no-print"><a class="btn btn-secondary" href="#book">Book your date</a></p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING ================= -->
+    <section class="view" id="book" data-view="book" aria-labelledby="book-title" hidden>
+      <header class="page-head">
+        <div class="container">
+          <p class="eyebrow">Book online</p>
+          <h1 id="book-title">Pick a date and a time</h1>
+          <p class="lead">Nothing is charged on this page. We confirm your request within one business day, then send a secure link for the 60% deposit.</p>
+        </div>
+      </header>
+
+      <div class="container book-layout">
+        <form class="book-form" id="booking-form" novalidate>
+          <section class="card book-step" aria-labelledby="step-date-h">
+            <h2 id="step-date-h"><span class="step-num">1</span> Choose a date</h2>
+            <div class="calendar" id="calendar">
+              <div class="cal-head">
+                <button class="cal-nav" type="button" id="cal-prev" aria-label="Previous month">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <h3 class="cal-title" id="cal-title" aria-live="polite">Month</h3>
+                <button class="cal-nav" type="button" id="cal-next" aria-label="Next month">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="cal-grid" id="cal-grid" role="group" aria-label="Available dates"></div>
+              <ul class="cal-legend">
+                <li><span class="legend-dot legend-open"></span>Open</li>
+                <li><span class="legend-dot legend-picked"></span>Your pick</li>
+                <li><span class="legend-dot legend-closed"></span>Closed or booked</li>
+              </ul>
+            </div>
+            <p class="field-error" id="bk-date-error" hidden></p>
+          </section>
+
+          <section class="card book-step" aria-labelledby="step-time-h">
+            <h2 id="step-time-h"><span class="step-num">2</span> Choose a start time</h2>
+            <p class="step-hint" id="slot-hint">Pick a date first to see start times.</p>
+            <div class="slot-grid" id="slot-list" role="radiogroup" aria-labelledby="step-time-h"></div>
+            <p class="field-error" id="bk-slot-error" hidden></p>
+          </section>
+
+          <section class="card book-step" aria-labelledby="step-info-h">
+            <h2 id="step-info-h"><span class="step-num">3</span> Your details</h2>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bk-name">Full name <span class="req">(required)</span></label>
+                <input id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-error">
+                <p class="field-error" id="bk-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="bk-email">Email <span class="req">(required)</span></label>
+                <input id="bk-email" name="email" type="email" autocomplete="email" required aria-describedby="bk-email-error">
+                <p class="field-error" id="bk-email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="bk-phone">Phone <span class="req">(required)</span></label>
+                <input id="bk-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="bk-phone-error">
+                <p class="field-error" id="bk-phone-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="bk-zip">ZIP code <span class="req">(required)</span></label>
+                <input id="bk-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" required aria-describedby="bk-zip-hint bk-zip-error">
+                <p class="field-hint" id="bk-zip-hint">Georgia ZIP codes start with 3.</p>
+                <p class="field-error" id="bk-zip-error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-address">Street address <span class="req">(required)</span></label>
+              <input id="bk-address" name="address" type="text" autocomplete="street-address" required aria-describedby="bk-address-error">
+              <p class="field-error" id="bk-address-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="bk-city">City <span class="req">(required)</span></label>
+              <input id="bk-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="bk-city-error">
+              <p class="field-error" id="bk-city-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="bk-access">How do we get in?</label>
+              <select id="bk-access" name="access">
+                <option value="I will be home">I will be home</option>
+                <option value="Lockbox">Lockbox</option>
+                <option value="Door code">Door code</option>
+                <option value="Front desk or property manager">Front desk or property manager</option>
+                <option value="I will call you to arrange it">I will call you to arrange it</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Anything else we should know?</label>
+              <textarea id="bk-notes" name="notes" rows="3" aria-describedby="bk-notes-hint"></textarea>
+              <p class="field-hint" id="bk-notes-hint">Pets, rooms to skip, parking, or surfaces that need special care.</p>
+            </div>
+          </section>
+
+          <section class="card book-step" id="bk-confirmation" aria-labelledby="bk-confirm-h" hidden tabindex="-1">
+            <p class="signed-badge">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Request ready
+            </p>
+            <h2 id="bk-confirm-h">Your request is ready to send</h2>
+            <p>Reference <b id="bk-ref"></b>. Send it to us with the button below. We confirm within one business day and reply with a secure link for your deposit.</p>
+            <dl class="summary-list" id="bk-confirm-details"></dl>
+            <div class="button-row no-print">
+              <a class="btn btn-primary" id="bk-mailto" href="mailto:bookings@wiregrasscleaning.example">Email this request</a>
+              <button class="btn btn-secondary" type="button" id="bk-copy">Copy details</button>
+              <button class="btn btn-secondary" type="button" id="bk-ics">Add to calendar</button>
+            </div>
+            <p class="copy-status" id="bk-copy-status" role="status"></p>
+            <p class="step-hint">Prefer to talk? Call <a href="tel:+14045550100" data-bind="phone">(404) 555-0100</a> and give us reference <b id="bk-ref-2"></b>.</p>
+            <button class="btn btn-ghost no-print" type="button" id="bk-new">Start another request</button>
+          </section>
+        </form>
+
+        <aside class="book-summary card" aria-labelledby="bk-summary-h">
+          <h2 id="bk-summary-h">Your booking</h2>
+          <dl class="summary-list" id="bk-summary"></dl>
+          <div class="contract-status" id="bk-contract-status"></div>
+          <p class="field-error" id="bk-contract-error" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" form="booking-form" id="bk-submit">Request this date</button>
+          <p class="quote-note">No card is collected on this page. You pay the deposit only after we confirm.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name" data-bind="businessName">Wiregrass Cleaning Co.</p>
+        <p class="footer-tag">Veteran-owned and operated in Georgia. Homes, offices, and workplaces cleaned the way we would clean our own.</p>
+        <p class="footer-contact">
+          <a href="tel:+14045550100" data-bind="phone">(404) 555-0100</a>
+          <span class="placeholder-tag" data-placeholder="phone">placeholder</span>
+          <br>
+          <a href="mailto:bookings@wiregrasscleaning.example" data-bind="email">bookings@wiregrasscleaning.example</a>
+          <span class="placeholder-tag" data-placeholder="email">placeholder</span>
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#rates">Services &amp; Rates</a></li>
+          <li><a href="#calculator">Deposit Calculator</a></li>
+          <li><a href="#contract">Contract</a></li>
+          <li><a href="#book">Book a cleaning</a></li>
+        </ul>
+      </nav>
+      <div class="footer-info">
+        <h2>Hours and area</h2>
+        <p data-bind="hours">Mon–Sat, 7:30 AM – 6:00 PM</p>
+        <p>Closed Sunday</p>
+        <p>Serving <span data-bind="serviceArea">metro Atlanta and the counties around it</span></p>
+        <p class="footer-pay">60% deposit to book · 40% after the walkthrough</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="owner-note">Owner setup: the phone number, email, and service area shown here are placeholders. Change them once in the <code>CONFIG</code> block at the top of <code>app.js</code>.</p>
+      <details class="credits">
+        <summary>Photo and font credits</summary>
+        <p>Photos come from Wikimedia Commons and are used under their listed licenses.</p>
+        <ul class="credit-list">
+          <li>Kitchen, living room, cabinets, stove, countertop, vacuuming, window, table, bathroom, gloves, and medical office photos by <a href="https://commons.wikimedia.org/wiki/Category:Photographs_by_Shixart1985" rel="noopener noreferrer" target="_blank">Shixart1985</a>, CC BY 2.0.</li>
+          <li>Floor care and janitorial photos by <a href="https://commons.wikimedia.org/wiki/File:Janitorial_Services_in_Frederick_MD.jpg" rel="noopener noreferrer" target="_blank">Commercial Cleaning Maryland</a>, CC BY-SA 2.0.</li>
+          <li>Restroom cleaning photo by <a href="https://commons.wikimedia.org/wiki/File:Jeff_Hall,_maintenance_worker,_cleaning_restrooms_(53091988105).jpg" rel="noopener noreferrer" target="_blank">Yellowstone National Park</a>, public domain.</li>
+          <li>Empty apartment photo by <a href="https://commons.wikimedia.org/wiki/File:EmptyApartmentInteriorByDesignermadsen-df9th7e.jpg" rel="noopener noreferrer" target="_blank">designermadsen</a>, CC BY-SA 4.0.</li>
+        </ul>
+        <p>Changes were made to size only. Fonts: Barlow, Public Sans, and Caveat, SIL Open Font License 1.1.</p>
+      </details>
+      <p class="copyright">© <span id="year">2026</span> <span data-bind="businessName">Wiregrass Cleaning Co.</span> All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="live-status" role="status" aria-live="polite"></div>
+</body>
+</html>

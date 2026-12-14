@@ -21,6 +21,10 @@ const targets = [
   { name: 'research-evidence', page: '/research/', anchor: '#november-evidence' },
   { name: 'research-current-vm', page: '/research/', anchor: '#november-28-verification' },
   { name: 'research-console', page: '/research/', anchor: '#console-evidence' },
+  { name: 'demos', page: '/demos/', anchor: '#demos-title' },
+  { name: 'demo-kiln-crest-coffee', page: '/demos/kiln-crest-coffee/', anchor: 'h1', standaloneDemo: true },
+  { name: 'demo-standard-slate-cleaning', page: '/demos/standard-slate-cleaning/', anchor: 'h1', standaloneDemo: true },
+  { name: 'demo-wiregrass-cleaning', page: '/demos/wiregrass-cleaning/', anchor: 'h1', standaloneDemo: true },
 ];
 
 function resolveTargets(rootDir = path.resolve(__dirname, '..'), excludedRoutes = EXCLUDED_ROUTES) {
@@ -99,7 +103,7 @@ async function main() {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
-        const metrics = await page.evaluate(() => {
+        const metrics = await page.evaluate((standaloneDemo) => {
           const overflowingCards = [...document.querySelectorAll('.seam-points')].flatMap(grid => {
             const parent = grid.getBoundingClientRect();
             return [...grid.children].filter(card => {
@@ -110,6 +114,10 @@ async function main() {
           const labeledTables = 'table';
           const unlabeledCells = innerWidth <= 720
             ? [...document.querySelectorAll(labeledTables)].flatMap(table => {
+              if (standaloneDemo) {
+                const thead = table.querySelector('thead');
+                if (!thead || getComputedStyle(thead).display !== 'none') return [];
+              }
               const headers = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
               return [...table.querySelectorAll('tbody tr')].flatMap(row =>
                 [...row.querySelectorAll('td')].filter((cell, index) => {
@@ -130,7 +138,7 @@ async function main() {
             unlabeledCells,
             title: document.title,
           };
-        });
+        }, Boolean(target.standaloneDemo));
         if (metrics.overflow) {
           const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')]
             .map(node => ({ node, rect: node.getBoundingClientRect() }))

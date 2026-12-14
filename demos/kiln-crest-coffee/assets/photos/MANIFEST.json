@@ -1,0 +1,50 @@
+[
+  {
+    "file": "assets/photos/hero-pourover.jpg",
+    "bytes": 548033,
+    "orig_w": 3359,
+    "orig_h": 2144,
+    "source_title": "File:Coffee Pour Over Setup.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "assets/photos/espresso-pull.jpg",
+    "bytes": 835421,
+    "orig_w": 2560,
+    "orig_h": 2560,
+    "source_title": "File:Akha Ama Chiang Mai naked portafilter.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "assets/photos/roasted-beans.jpg",
+    "bytes": 608386,
+    "orig_w": 4096,
+    "orig_h": 2304,
+    "source_title": "File:Coffee beans roasted.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "assets/photos/latte-art.jpg",
+    "bytes": 456542,
+    "orig_w": 2560,
+    "orig_h": 1920,
+    "source_title": "File:Latte art, Ground, Brighton.jpg",
+    "license": "CC BY 2.0"
+  },
+  {
+    "file": "assets/photos/cafe-interior.jpg",
+    "bytes": 608084,
+    "orig_w": 4200,
+    "orig_h": 4032,
+    "source_title": "File:Barista frothing milk for cappuccino at Tabak shop in Esino Lario.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "file": "assets/photos/cold-drip.jpg",
+    "bytes": 573411,
+    "orig_w": 4032,
+    "orig_h": 3024,
+    "source_title": "File:Cold drip coffee.jpg",
+    "license": "CC BY-SA 3.0"
+  }
+]

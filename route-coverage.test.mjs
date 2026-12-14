@@ -18,6 +18,10 @@ test('dynamic route discovery finds every public index.html including /novel/ an
   assert.ok(routes.includes('/hydra/'), '/hydra/ must be discovered');
   assert.ok(routes.includes('/novel/'), '/novel/ must be discovered');
   assert.ok(routes.includes('/bartimaeus/'), '/bartimaeus/ must be discovered');
+  assert.ok(routes.includes('/demos/'), '/demos/ must be discovered');
+  assert.ok(routes.includes('/demos/kiln-crest-coffee/'), '/demos/kiln-crest-coffee/ must be discovered');
+  assert.ok(routes.includes('/demos/standard-slate-cleaning/'), '/demos/standard-slate-cleaning/ must be discovered');
+  assert.ok(routes.includes('/demos/wiregrass-cleaning/'), '/demos/wiregrass-cleaning/ must be discovered');
 });
 
 test('capture_site covers all discovered public routes across 320, 390, and 1440px', () => {
@@ -30,6 +34,10 @@ test('capture_site covers all discovered public routes across 320, 390, and 1440
   assert.ok(pages.has('/'), 'capture_site targets must include /');
   assert.ok(pages.has('/research/'), 'capture_site targets must include /research/');
   assert.ok(pages.has('/hydra/'), 'capture_site targets must include /hydra/');
+  assert.ok(pages.has('/demos/'), 'capture_site targets must include /demos/');
+  assert.ok(pages.has('/demos/kiln-crest-coffee/'), 'capture_site targets must include /demos/kiln-crest-coffee/');
+  assert.ok(pages.has('/demos/standard-slate-cleaning/'), 'capture_site targets must include /demos/standard-slate-cleaning/');
+  assert.ok(pages.has('/demos/wiregrass-cleaning/'), 'capture_site targets must include /demos/wiregrass-cleaning/');
 });
 
 test('route coverage fails loudly if a new index.html route is neither captured nor excluded', () => {
