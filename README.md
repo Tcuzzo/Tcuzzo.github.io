@@ -1,10 +1,11 @@
 # BACKS AIOS — public website
 
-The hero, the Reflex Seam section, and the public project directory are in
+The hero, the Reflex Seam section, the Bartimaeus locked research preview link, and the public project directory are in
 `index.html`. The illustrated research paper is in `research/index.html`. The plain-English HydraAgent
-explainer is in `hydra/index.html`. This is a
+explainer is in `hydra/index.html`. The locked-down Bartimaeus research showcase is in `bartimaeus/index.html`
+(private software with no public code repository; sanitized paper-account evidence and captures only, with Powers Playbook explicitly credited to Preston Powers at `https://github.com/p0081lee`). This is a
 static site: no runtime API, analytics, form, app credentials, or third-party
-JavaScript.
+JavaScript. All four pages use HTML5 Schema.org microdata (`itemscope`/`itemtype`/`itemprop`) with zero JavaScript or inline script tags.
 
 ## The Hydra explainer
 
@@ -65,7 +66,7 @@ web server.
 The November VM results are pinned historical observations, not a current-branch
 status badge. The Hydra guide links current main-branch CI separately.
 `public-repos.json` records the selected public project metadata checked on
-December 13, 2026, including HydraAgent v1.0.0 and OpenMontage’s current upstream repository.
+December 13, 2026, including HydraAgent `v1.0.0` (clean single-root baseline `18a0d40bbee4`) and OpenMontage’s current upstream repository. Bartimaeus is intentionally excluded from `public-repos.json` because it is closed-source private software shown only as a research preview at `/bartimaeus/`.
 
 ## Publish
 
