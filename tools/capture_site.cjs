@@ -4,15 +4,15 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { createRequire } = require('node:module');
+const { EXCLUDED_ROUTES, validateRouteCoverage } = require('./discover_routes.cjs');
 
-const requireTools = createRequire(path.join(process.env.SITE_REVIEW_TOOLS, 'package.json'));
-const puppeteer = requireTools('puppeteer');
-const { PNG } = requireTools('pngjs');
 const widths = [1440, 390, 320];
 const targets = [
   { name: 'home', page: '/', anchor: '#november-title' },
   { name: 'hydra', page: '/hydra/', anchor: '#routing' },
   { name: 'research', page: '/research/', anchor: '#november-routing' },
+  { name: 'novel', page: '/novel/', anchor: '#title' },
+  { name: 'bartimaeus', page: '/bartimaeus/', anchor: 'h1' },
   { name: 'system-one', page: '/research/', anchor: '#system-one' },
   { name: 'system-one-table', page: '/research/', anchor: '#system-one-contracts', element: true },
   { name: 'router', page: '/hydra/', anchor: '#routing-map', element: true },
@@ -23,7 +23,20 @@ const targets = [
   { name: 'research-console', page: '/research/', anchor: '#console-evidence' },
 ];
 
-async function captureShareCard(browser) {
+function resolveTargets(rootDir = path.resolve(__dirname, '..'), excludedRoutes = EXCLUDED_ROUTES) {
+  validateRouteCoverage({ rootDir, targets, excludedRoutes });
+  return targets;
+}
+
+function loadReviewTools() {
+  const requireTools = createRequire(path.join(process.env.SITE_REVIEW_TOOLS, 'package.json'));
+  return {
+    puppeteer: requireTools('puppeteer'),
+    PNG: requireTools('pngjs').PNG,
+  };
+}
+
+async function captureShareCard(browser, PNG) {
   const page = await browser.newPage();
   try {
     await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
@@ -51,6 +64,8 @@ async function captureShareCard(browser) {
 }
 
 async function main() {
+  const activeTargets = resolveTargets();
+  const { puppeteer, PNG } = loadReviewTools();
   await fs.mkdir('site-review', { recursive: true });
   const browser = await puppeteer.launch({
     executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
@@ -59,9 +74,9 @@ async function main() {
   });
   const results = [];
   try {
-    await captureShareCard(browser);
+    await captureShareCard(browser, PNG);
     for (const width of widths) {
-      for (const target of targets) {
+      for (const target of activeTargets) {
         const page = await browser.newPage();
         const failures = [];
         page.on('pageerror', error => failures.push(String(error)));
@@ -77,13 +92,13 @@ async function main() {
         const element = await page.waitForSelector(target.anchor, { visible: true });
         await element.evaluate(node => node.scrollIntoView({ block: 'start' }));
         await page.evaluate(async () => {
+          for (const img of document.images) {
+            if (img.loading === 'lazy') img.loading = 'eager';
+          }
           await document.fonts.ready;
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
-        await page.waitForFunction(() => [...document.images].every(img => {
-          const box = img.getBoundingClientRect();
-          return box.bottom <= 0 || box.top >= innerHeight || (img.complete && img.naturalWidth > 0);
-        }));
+        await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
         const metrics = await page.evaluate(() => {
           const overflowingCards = [...document.querySelectorAll('.seam-points')].flatMap(grid => {
             const parent = grid.getBoundingClientRect();
@@ -102,9 +117,15 @@ async function main() {
                   return label.display === 'none' || label.content !== JSON.stringify(headers[index]);
                 }).map(cell => cell.textContent.trim()));
             }) : [];
+          const brokenImages = [...document.images]
+            .filter(img => !img.complete || img.naturalWidth === 0)
+            .map(img => img.getAttribute('src') || img.src);
           return {
             width: innerWidth,
-            overflow: document.documentElement.scrollWidth > innerWidth + 1,
+            scrollWidth: document.documentElement.scrollWidth,
+            overflow: document.documentElement.scrollWidth > innerWidth,
+            imageCount: document.images.length,
+            brokenImages,
             overflowingCards,
             unlabeledCells,
             title: document.title,
@@ -124,6 +145,7 @@ async function main() {
         }
         assert.equal(metrics.width, width);
         assert.equal(metrics.overflow, false, `${target.name} overflows at ${width}px`);
+        assert.deepEqual(metrics.brokenImages, [], `${target.name} has broken images at ${width}px`);
         assert.deepEqual(metrics.overflowingCards, [], `${target.name} cards exceed their grid at ${width}px`);
         assert.deepEqual(metrics.unlabeledCells, [], `${target.name} mobile table cells need visible column labels`);
         assert.deepEqual(failures, [], target.name);
@@ -142,11 +164,21 @@ async function main() {
         await page.close();
       }
     }
-    assert.equal(results.length, widths.length * targets.length);
+    assert.equal(results.length, widths.length * activeTargets.length);
   } finally {
     await fs.writeFile('site-review/browser-checks.json', JSON.stringify(results, null, 2) + '\n');
     await browser.close();
   }
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {
+  widths,
+  targets,
+  EXCLUDED_ROUTES,
+  resolveTargets,
+  main,
+};
+
+if (require.main === module) {
+  main().catch(error => { console.error(error); process.exitCode = 1; });
+}
