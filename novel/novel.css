@@ -21,10 +21,11 @@ a:focus-visible, summary:focus-visible { outline: var(--border-focus) solid var(
 .skip:focus { left: var(--s4); top: var(--s4); background: var(--n-panel); padding: var(--s2) var(--s4); z-index: 2; }
 .kicker { font-family: var(--font-mono); font-size: var(--font-kicker); letter-spacing: 0.14em; color: var(--n-cyan); margin: 0 0 var(--s2); }
 
-.bar { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) var(--s6); border-bottom: var(--border-hairline) solid var(--n-line); font-family: var(--font-display); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s4); padding: var(--s4) var(--s6); border-bottom: var(--border-hairline) solid var(--n-line); font-family: var(--font-display); }
 .wordmark { color: var(--n-ink); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; }
 .wordmark span { color: var(--n-cyan); }
-.bar nav a { margin-left: var(--s6); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+.bar nav a { text-decoration: none; }
 
 .cover { position: relative; max-width: var(--max); margin: var(--s8) auto; padding: 0 var(--s6); }
 .cover-art { width: 100%; height: auto; display: block; border: var(--border-callout) solid var(--n-ink); border-radius: var(--r-small); }
@@ -82,6 +83,6 @@ h1 span { display: block; font-size: 0.42em; color: var(--n-cyan); margin-top: v
   body { font-size: var(--font-mobile-body); }
   .toc ol, .recast ul { columns: 1; }
   .face { width: 44px; height: 44px; }
-  .bar nav a { margin-left: var(--s3); }
+  .bar nav { gap: var(--s2) var(--s3); }
 }
 @media print { body { background: white; color: black; } .bar, .toc, .up, .start { display: none; } .chapter { break-before: page; } }
