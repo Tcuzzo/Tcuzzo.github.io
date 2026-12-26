@@ -33,6 +33,7 @@ test('capture_site covers all discovered public routes across 320, 390, and 1440
   assert.ok(pages.has('/research/system-three/'));
   assert.ok(pages.has('/research/system-three/skill-selection.html'));
   assert.ok(pages.has('/research/system-three/ordered-pairs.html'));
+  assert.ok(pages.has('/research/system-three/two-card-retrieval.html'));
   assert.ok(pages.has('/novel/'), 'capture_site targets must include /novel/');
   assert.ok(pages.has('/bartimaeus/'), 'capture_site targets must include /bartimaeus/');
   assert.ok(pages.has('/'), 'capture_site targets must include /');

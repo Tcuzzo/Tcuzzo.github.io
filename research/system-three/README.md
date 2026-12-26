@@ -2,6 +2,14 @@
 
 **Truitt Jermaine Cousin** · Architect of BACKS AIOS · Independent AI systems researcher
 
+## Retrieving two skills in the requested order
+
+[![System Three · Retrieving two skills in the requested order](two-card-retrieval.png)](https://tcuzzo.github.io/research/system-three/two-card-retrieval.html)
+
+An assistant can find both an audit and a report while ranking the report first. On 20 two-part requests, baseline retrieval found both intended skills in its first two skill positions **9 times**. Each of three hybrid configurations found both **20 times**. For the 17 requests specifying a sequence, those configurations put the skills in the right order **15, 15 and 12 times**. The study reuses saved predictions. A separate TypeScript experiment shows how the order of two edits changes a file.
+
+[Read the preprint](System_Three_Two_Card_Retrieval.pdf) · [Explore the results](https://tcuzzo.github.io/research/system-three/two-card-retrieval.html)
+
 ## When the order of two cards matters
 
 [![Ordered pairs · The same operations can give two different answers](ordered-pairs.png)](https://tcuzzo.github.io/research/system-three/ordered-pairs.html)
@@ -32,10 +40,12 @@ How quickly can a local assistant find the right records once it has a precise r
 
 ## Citation and collaboration
 
+Cousin, T. J. (2026). *System Three: Retrieving two skills in the requested order* (Version 1.0.0) [Preprint]. BACKS AIOS. https://tcuzzo.github.io/research/system-three/two-card-retrieval.html
+
 Cousin, T. J. (2026). *System Three: When the order of two cards matters* (Version 1.0.0) [Preprint]. BACKS AIOS. https://tcuzzo.github.io/research/system-three/ordered-pairs.html
 
 Cousin, T. J. (2026). *System Three: Skill selection and restraint in a local AI assistant* (Version 1.0.0) [Preprint]. BACKS AIOS. https://tcuzzo.github.io/research/system-three/skill-selection.html
 
-The three papers are independent technical preprints. None has undergone peer review. OpenAI’s ChatGPT and Codex assisted with research, testing, analysis, and drafting. The author welcomes independent replication and research partnerships.
+The four papers are independent technical preprints. None has undergone peer review. OpenAI’s ChatGPT and Codex assisted with research, testing, analysis, and drafting. The author welcomes independent replication and research partnerships.
 
 [Author](https://github.com/Tcuzzo) · [Credits and prior work](CREDITS.md) · [Research release terms](LICENSE.md)
