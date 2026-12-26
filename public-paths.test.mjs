@@ -8,7 +8,7 @@ test('People can find the builder, active release, partnership path and contribu
     assert.equal(h.split('id="'+id+'"').length,2)
     assert.ok(a.includes('href="../#'+id+'"'))
   }
-  for (const t of ['Army veteran','Phi Theta Kappa','Truitt Jermaine Cousin','prior approval','MIT','proposed','research/system-three/two-card-retrieval.html'])assert.ok(h.includes(t),t)
+  for (const t of ['Army veteran','Phi Theta Kappa','Truitt J. Cousin','prior approval','MIT','proposed','research/system-three/two-card-retrieval.html'])assert.ok(h.includes(t),t)
   assert.ok(a.indexOf('/QUICKSTART.md') < a.indexOf('id="what"'))
   assert.ok(a.includes('MIT-licensed') && a.includes('proposed'))
   for(const doc of [h,a,read('research/index.html')]){
@@ -39,5 +39,16 @@ test('The builder portrait uses the complete original aspect ratio and no EXIF o
    let n=b.readUInt32LE(i+4)
    i+=8+n+(n&1)
    assert.ok(i<=b.length)
+ }
+})
+test('Personal authorship is separate from employment and education',()=>{
+ const h=read('index.html')
+ assert.ok(h.includes('I don’t speak for my employer, any school or Phi Theta Kappa'))
+ assert.ok(h.includes('https://www.linkedin.com/in/truitt-cousin-98153b375/'))
+ assert.ok(!h.includes('linkedin.com/search/'))
+ for(const p of ['index','ordered-pairs','skill-selection','two-card-retrieval']){
+   const s=read('research/system-three/'+p+'.html')
+   assert.ok(s.includes('independently of his employer and the schools he attended'))
+   assert.doesNotMatch(s,/Cousin<\/strong>Architect/)
  }
 })

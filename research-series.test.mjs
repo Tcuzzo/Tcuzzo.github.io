@@ -30,5 +30,13 @@ test("The shared excerpt identifies its denominator and the measured condition",
  assert.match(read(pages[2]),/Next study[^<]*Retrieving two skills/i)
  assert.match(html,/TaskBench/)
  assert.match(html,/Re-Invoke/)
- assert.match(html,/1\.1\.0/)
+ assert.match(html,/1\.1\.1/)
+})
+test('All current study bylines use the author’s requested name and credit',()=>{
+  for(const page of pages){
+    const html=read(page)
+    assert.ok(html.includes('name="citation_author" content="Truitt J. Cousin"'))
+    assert.ok(html.includes('Cousin, T. J. (2026)'))
+    assert.doesNotMatch(html,/Truitt Jermaine/)
+  }
 })

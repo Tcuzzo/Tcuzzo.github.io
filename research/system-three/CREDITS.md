@@ -2,13 +2,13 @@
 
 ## Author and contribution statement
 
-**Truitt Jermaine Cousin (“Cuzzo”), independent AI systems researcher and architect of BACKS AIOS**
+**Truitt J. Cousin (“Cuzzo”), independent AI systems researcher and architect of BACKS AIOS**
 
-Cousin originated the research question, designed the BACKS architecture, supplied the historical operational record, directed the experimental work, and set the criteria for useful outcomes. His technical work joins IT operations, cybersecurity, physical systems, and military service. His education and training are self-reported. He holds a BS in Information Technology from Middle Georgia State University and an applied science credential in cybersecurity from Augusta Technical College. He studied HVAC at Columbus Technical College and geology at West Georgia. His military training includes chemical operations, civil affairs, and hazardous materials.
+Truitt originated the research question, designed the BACKS architecture, supplied the historical operational record, directed the experimental work, and set the criteria for useful outcomes. BACKS AIOS is Truitt’s personal engineering project. He publishes this work independently of his employer and the schools he attended. The lab name identifies his personal project. No employer or school sponsors or endorses this work.
 
-OpenAI’s ChatGPT and Codex assisted with research, language-to-contract interpretation, software development, testing, analysis, and drafting. Cousin describes AI assistance as part of the project from its earliest stages. The records include verification by software and separate AI sessions. They do not establish independent human peer review or university sponsorship.
+OpenAI’s ChatGPT and Codex assisted with research, language-to-contract interpretation, software development, testing, analysis, and drafting. Truitt describes AI assistance as part of the project from its earliest stages. The records include verification by software and separate AI sessions. They do not establish independent human peer review or university sponsorship.
 
-Cousin develops BACKS and may benefit from commercial use. This release is an independent technical preprint. The author welcomes corrections and separate replications.
+Truitt develops BACKS and may benefit from commercial use. This release is an independent technical preprint. The author welcomes corrections and separate replications.
 
 ## Prior work and credits
 
@@ -22,6 +22,6 @@ Cousin develops BACKS and may benefit from commercial use. This release is an in
 
 ## Study 4, version 1.1.0
 
-Cousin named the cards in homage to the [IBM punched card](https://www.ibm.com/history/punched-card). The analogy concerns records a machine can read. The author makes no claim to the invention of punch cards, dependency analysis or multi-intent retrieval.
+Truitt named the cards in homage to the [IBM punched card](https://www.ibm.com/history/punched-card). The analogy concerns records a machine can read. The author makes no claim to the invention of punch cards, dependency analysis or multi-intent retrieval.
 
 [Ferrante, Ottenstein, and Warren](https://doi.org/10.1145/24039.24041) studied control and data dependencies in compilers. [Re-Invoke](https://doi.org/10.18653/v1/2024.findings-emnlp.270) studied multi-intent tool retrieval. [TaskBench](https://doi.org/10.52202/079017-0148) evaluated tool selection and dependencies. The contribution here is the comparison of the saved BACKS rankings and the order-sensitive example. Version 1.1.0 adds historical context and clarifies the bounds of that contribution. The counts from version 1.0.0 are unchanged.
