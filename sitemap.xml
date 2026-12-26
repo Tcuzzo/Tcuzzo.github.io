@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tcuzzo.github.io/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tcuzzo.github.io/research/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://tcuzzo.github.io/hydra/</loc>
@@ -35,5 +35,13 @@
   <url>
     <loc>https://tcuzzo.github.io/demos/wiregrass-cleaning/</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://tcuzzo.github.io/research/system-three/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://tcuzzo.github.io/research/system-three/skill-selection.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

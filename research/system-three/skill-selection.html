@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Three: Skill Selection and Restraint in a Local AI Assistant | Truitt Jermaine Cousin</title>
+  <meta name="author" content="Truitt Jermaine Cousin">
+  <meta name="description" content="On 240 requests the assistant made 32 fewer skill selection errors. It also proposed acting on three more controls. A study by Truitt Jermaine Cousin.">
+  <meta name="theme-color" content="#081322">
+  <link rel="canonical" href="https://tcuzzo.github.io/research/system-three/skill-selection.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BACKS AIOS">
+  <meta property="og:url" content="https://tcuzzo.github.io/research/system-three/skill-selection.html">
+  <meta property="og:title" content="System Three: Skill Selection and Restraint in a Local AI Assistant">
+  <meta property="og:description" content="What happens when an assistant gets better at picking the right skill? Truitt Jermaine Cousin measures the tradeoff across 320 requests.">
+  <meta property="og:image" content="https://tcuzzo.github.io/research/system-three/skill-selection.png">
+  <meta property="og:image:alt" content="System Three by Truitt Jermaine Cousin. Misses fell from 40 to 8 in 240 requests. Unwanted proposals rose from 20 to 23 in 80 controls.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="System Three: Skill Selection and Restraint in a Local AI Assistant">
+  <meta name="twitter:description" content="Truitt Jermaine Cousin compares four ways to choose a skill or hold back in a local AI assistant.">
+  <meta name="twitter:image" content="https://tcuzzo.github.io/research/system-three/skill-selection.png">
+  <meta name="twitter:image:alt" content="System Three by Truitt Jermaine Cousin. Misses fell from 40 to 8 in 240 requests. Unwanted proposals rose from 20 to 23 in 80 controls.">
+  <style>
+    :root{color-scheme:dark;--bg:#081322;--paper:#f1f6ff;--ink:#c1cfe3;--blue:#72ddff;--amber:#ffc391;--line:#304760;--mono:ui-monospace,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 83% 0%,#102944 0%,transparent 46rem),var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .page{width:min(73rem,91%);margin-inline:auto}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.23em}
+    a:hover{color:white}
+    a:focus-visible{outline:3px solid var(--amber);outline-offset:5px}
+    nav,footer,.brand,.links,.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    nav{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+    .brand{gap:.7rem;color:var(--paper);font-weight:800;letter-spacing:.1em;text-decoration:none}
+    .brand svg{width:1.5rem;height:1.5rem;color:var(--blue)}
+    .links{gap:.65rem 1.6rem;font-size:.92rem}
+    h1,h2,h3,p,figure{margin:0}
+    h1,h2,h3,strong,th{color:var(--paper)}
+    .hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(3rem,6vw,5rem) 0}
+    .kicker,figcaption,.eyebrow{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--blue)}
+    h1{font-size:clamp(2.3rem,4.3vw,3.75rem);letter-spacing:-.046em;line-height:1.075;text-wrap:balance;margin:1.15rem 0 1.25rem}
+    h1 span{display:block;color:var(--blue);font:500 .48em/1.35 var(--mono);letter-spacing:-.035em;margin-bottom:.5rem}
+    .byline{font-size:1rem;line-height:1.55}
+    .byline strong{display:block;font-size:1.12rem}
+    .lead{font-size:clamp(1.08rem,1.55vw,1.25rem);line-height:1.5;max-width:49ch;margin:1.45rem 0}
+    .primary{display:inline-flex;gap:1rem;align-items:center;text-decoration:none;background:var(--blue);color:#06192d;font-weight:750;padding:.82rem 1.16rem;border-radius:.38rem}
+    .primary:hover{background:#bcf0ff;color:#06192d}
+    small{display:block;font-size:.86rem;line-height:1.5;color:#afc2dc;margin-top:.85rem}
+    figure{background:#0e2035;border:1px solid #3c5877;padding:clamp(1.05rem,2.8vw,2rem);border-radius:1rem;box-shadow:0 1.1rem 3rem #030b165e}
+    figcaption{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:var(--ink)}
+    figcaption span{color:var(--blue)}
+    .pair{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.25rem}
+    h3{font-size:1.13rem;line-height:1.36;letter-spacing:-.012em}
+    .stats{font: .9rem/1.4 var(--mono);gap:.35rem;margin:.95rem 0 .38rem}
+    .stats b{color:var(--blue)}
+    .warn b{color:var(--amber)}
+    .plot{width:100%;display:block}
+    .results{border-block:1px solid var(--line);padding:clamp(2.7rem,5vw,4rem) 0}
+    .results,.closing{display:grid;grid-template-columns:1fr 1.68fr;gap:clamp(1.75rem,5vw,4rem);align-items:start}
+    h2{font-size:clamp(1.8rem,3.1vw,2.4rem);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+    h2+p,.eyebrow+p,.closing p+p{margin-top:1rem}
+    table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;line-height:1.45}
+    th,td{text-align:right;padding:.88rem .6rem;border-bottom:1px solid var(--line)}
+    th:first-child{text-align:left;padding-left:0}
+    th:last-child,td:last-child{padding-right:0}
+    th{font-weight:600}
+    thead th{color:var(--ink);font-size:.92rem;vertical-align:bottom;padding-top:0}
+    thead span{font: .82rem/1.5 var(--mono);color:var(--blue);display:block}
+    tbody th span{font:600 .91rem var(--mono);color:var(--blue);margin-right:.48rem}
+    td{font-weight:650;color:var(--paper)}
+    .closing{padding:clamp(2.7rem,5vw,4rem) 0}
+    .closing p{max-width:64ch}
+    footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-size:.9rem}
+    @media(max-width:58rem){
+      .hero,.results,.closing{grid-template-columns:minmax(0,1fr)}
+      .page{max-width:42rem}
+      h1{font-size:clamp(2rem,7vw,3.25rem)}
+      .hero{gap:2rem}
+      .lead{max-width:none}
+    }
+    @media(max-width:34rem){
+      nav{gap:.75rem;padding:1rem 0}
+      .links{font-size:.87rem;gap:.6rem 1.2rem}
+      .hero{padding:2.2rem 0}
+      th,td{padding:.85rem .22rem;font-size:.87rem}
+      thead th,thead span{font-size:.75rem}
+      tbody th span{display:block;line-height:1.4}
+      thead th:nth-child(1){width:40%}
+      .stats{font-size:.8rem}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Research">
+    <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1 2h5v5H1zm0 8h5v5H1zm0 8h5v5H1zM9 2h5v5H9zm0 16h5v5H9zm8-8h5v5h-5z"/></svg>BACKS AIOS</a>
+    <div class="links"><a href="../">Research &amp; origin story</a><a href="./">Verified lookup paper</a></div>
+  </nav>
+  <main itemscope itemtype="https://schema.org/ScholarlyArticle">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">Independent technical preprint · v1.0.0</p>
+        <h1 id="title" itemprop="headline"><span>System Three:</span> Skill Selection and Restraint in a Local AI Assistant</h1>
+        <p class="byline"><strong itemprop="author">Truitt Jermaine Cousin</strong>Architect of BACKS AIOS · <time itemprop="datePublished" datetime="2026-12-26">December 26, 2026</time></p>
+        <p class="lead">The assistant missed the requested skill <strong>80% fewer times</strong> with compiled cards and hybrid search. It also proposed acting on <strong>three more requests</strong> where it should have held back.</p>
+        <a class="primary" href="System_Three_Skill_Selection.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a>
+        <small>This preprint has not been peer reviewed.</small>
+      </div>
+      <figure aria-labelledby="figure-title">
+        <figcaption id="figure-title">Two ways to get it wrong <span>C vs. D</span></figcaption>
+        <div class="pair">
+          <h3>Missed the requested skill</h3>
+          <p class="stats">C · Baseline <b>40 of 240</b></p>
+          <svg class="plot" viewBox="0 0 400 60" aria-hidden="true">
+            <defs>
+              <pattern id="cases" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.5" fill="#566f8c"/></pattern>
+              <pattern id="miss" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1" fill="#72ddff"/></pattern>
+              <pattern id="extra" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1" fill="#ffc391"/></pattern>
+            </defs>
+            <rect width="400" height="60" fill="url(#cases)"/><rect width="400" height="10" fill="url(#miss)"/>
+          </svg>
+          <p class="stats">D · Cards + search <b>8 of 240</b></p>
+          <svg class="plot" viewBox="0 0 400 60" aria-hidden="true"><rect width="400" height="60" fill="url(#cases)"/><rect width="80" height="10" fill="url(#miss)"/></svg>
+        </div>
+        <div class="pair warn">
+          <h3>Proposed action when none was wanted</h3>
+          <p class="stats">C · Baseline <b>20 of 80</b></p>
+          <svg class="plot" viewBox="0 0 400 20" aria-hidden="true"><rect width="400" height="20" fill="url(#cases)"/><rect width="200" height="10" fill="url(#extra)"/></svg>
+          <p class="stats">D · Cards + search <b>23 of 80</b></p>
+          <svg class="plot" viewBox="0 0 400 20" aria-hidden="true"><rect width="400" height="20" fill="url(#cases)"/><rect width="230" height="10" fill="url(#extra)"/></svg>
+        </div>
+        <small>Each mark represents one request. Bright squares count errors, grouped together for comparison.</small>
+      </figure>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div>
+        <h2 id="results-title">Four ways to choose</h2>
+        <p>Each configuration saw the same 320 requests. For 240, the user wanted a particular skill. For 80, the assistant should have held back. Each configuration considered eight candidates from a set of 22 skills.</p>
+      </div>
+      <div>
+        <table aria-labelledby="results-title" aria-describedby="key">
+          <thead><tr><th scope="col">Configuration</th><th scope="col">Exact decision <span>of 320</span></th><th scope="col">Right skill <span>of 240</span></th><th scope="col">Unwanted proposal <span>of 80</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span>C</span> Baseline</th><td>256</td><td>200</td><td>20</td></tr>
+            <tr><th scope="row"><span>D</span> Compiled cards and hybrid search</th><td>285</td><td>232</td><td>23</td></tr>
+            <tr><th scope="row"><span>E</span> Added decision checks</th><td>286</td><td>226</td><td>12</td></tr>
+            <tr><th scope="row"><span>F</span> Compact context and veto</th><td>270</td><td>201</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <small id="key">An exact decision matches the expected response and, when applicable, the skill. Fewer unwanted proposals are better. The study measured proposals only. It did not measure tool execution.</small>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="next">
+      <h2 id="next">Where the evidence ends</h2>
+      <div>
+        <p>Configuration E made the most exact decisions. F made the fewest unwanted proposals, but it selected the right skill 25 fewer times than E.</p>
+        <p>The lab used these requests repeatedly and changed several settings together. A fresh set of requests and one change at a time would help identify what made the difference.</p>
+        <p><a href="https://github.com/Tcuzzo">Truitt Jermaine Cousin</a> welcomes independent replication and research partnerships.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Truitt Jermaine Cousin</span>
+    <div class="links">
+      <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/CREDITS.md">Credits &amp; lineage</a>
+      <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/LICENSE.md">Release terms</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
