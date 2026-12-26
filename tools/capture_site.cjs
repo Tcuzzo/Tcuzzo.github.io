@@ -9,6 +9,7 @@ const { EXCLUDED_ROUTES, validateRouteCoverage } = require('./discover_routes.cj
 const widths = [1440, 390, 320];
 const targets = [
   { name: 'home', page: '/', anchor: '#november-title' },
+  { name: 'reflex-flow', page: '/', anchor: '.reflex-motion', element: true },
   { name: 'hydra', page: '/hydra/', anchor: '#routing' },
   { name: 'research', page: '/research/', anchor: '#november-routing' },
   { name: 'system-three', page: '/research/system-three/', anchor: 'h1', tableLabels: 'chart' },
@@ -107,6 +108,36 @@ async function main() {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+        if (target.name === 'reflex-flow') {
+          const toggle = '.reflex-motion__toggle input';
+          const motionState = () => page.$eval('.reflex-motion__burst', node =>
+            getComputedStyle(node).animationPlayState);
+          assert.equal(await motionState(), 'paused');
+          await page.focus(toggle);
+          await page.keyboard.press('Space');
+          assert.equal(await motionState(), 'running');
+          await page.waitForFunction(() => {
+            const a = document.querySelector('.reflex-motion__burst').getAnimations()[0];
+            return a && a.currentTime > 50;
+          }, { timeout: 5000 });
+          await page.keyboard.press('Space');
+          assert.equal(await motionState(), 'paused');
+          await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
+          assert.equal(await page.$eval(toggle, el => el.getClientRects().length), 0);
+          assert.equal(await page.$eval('.reflex-motion__burst', el => el.getAnimations().length), 0);
+          await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'no-preference'}]);
+          await page.$eval('.seam-map summary', el => el.focus());
+          await page.keyboard.press('Enter');
+          assert.equal(await page.$eval('.seam-map', el => el.open), true);
+          await page.keyboard.press('Enter');
+          assert.equal(await page.$eval('.seam-map', el => el.open), false);
+          await page.evaluate(() => {
+            document.activeElement.blur();
+            for (const a of document.querySelector('.reflex-motion').getAnimations({subtree:true})) {
+              a.currentTime = 2500;
+            }
+          });
+        }
         const metrics = await page.evaluate(({ standaloneDemo, tableLabels }) => {
           const overflowingCards = [...document.querySelectorAll('.seam-points')].flatMap(grid => {
             const parent = grid.getBoundingClientRect();
