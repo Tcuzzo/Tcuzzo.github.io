@@ -370,8 +370,7 @@
  #builder.builder-story {grid-template-columns:1fr;gap:var(--s6)}
  #builder .builder-portrait {justify-self:start;max-width:19rem}
  #builder .builder-story__copy {display:contents}
- #builder .eyebrow {grid-row:1;margin:0}
- #builder h2 {grid-row:2;margin:0}
- #builder .builder-portrait {grid-row:3}
+ #builder h2 {grid-row:1;margin:0}
+ #builder .builder-portrait {grid-row:2}
  #builder p:not(.eyebrow), #builder .builder-note {margin:0}
 }

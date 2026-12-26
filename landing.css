@@ -173,4 +173,15 @@ h2 { font-size: var(--font-chapter-min); margin: 0 0 var(--s6); }
   .button-primary { padding-inline: .85rem; }
   .hero-actions .button { font-size: .875rem; }
 }
+/* Keep the actor labels clear of touch controls on narrow players. */
+@media screen and (max-width: 1150px) {
+  .hero-film[open] video { aspect-ratio: 5/4; object-position: center top; }
+}
+@media screen and (max-width: 375px) {
+  .site-header nav { font-size: .875rem; gap: 0 .35rem; }
+  .hero-actions { gap: .35rem .7rem; }
+  .hero-actions .button { padding-block: .85rem; }
+  .hero-actions .button span { display: none; }
+  .hero-film .film-cue { gap: .6rem; }
+}
 @media print { .more-nav, .film-cue {display: none;} .hero-portrait {height:auto;} }
