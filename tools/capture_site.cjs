@@ -8,6 +8,8 @@ const { EXCLUDED_ROUTES, validateRouteCoverage } = require('./discover_routes.cj
 
 const widths = [1440, 390, 320];
 const targets = [
+  { name: 'study-trail', page: '/', anchor: '.study-trail', element: true },
+  { name: 'study-directory', page: '/research/', anchor: '.paper-nav', element: true },
   { name: 'home-hero', page: '/', anchor: '.site-header' },
   { name: 'builder', page: '/', anchor: '#builder', element: true },
   { name: 'partnerships', page: '/', anchor: '#partnerships', element: true },

@@ -18,3 +18,9 @@ test('People can find the builder, active release, partnership path and contribu
     assert.doesNotMatch(doc,/<script\b|<iframe\b|<form\b|file:\/\/|javascript:|\/mnt\/|192\.168\./i)
   }
 })
+test('The series uses the same descriptive titles in both directories',()=>{
+  const a=read('index.html').split('<ol class="study-trail">')[1].split('</ol>')[0],b=read('research/index.html').split('class="paper-nav">')[1].split('</nav>')[0]
+  const labels=s=>[...s.matchAll(/<a [^>]*href="(?:research\/)?system-three\/[^"]*"[^>]*>([^<]+)<\/a>/g)].slice(0,4).map(m=>m[1])
+  assert.equal(labels(a).length,4)
+  assert.deepEqual(labels(a),labels(b))
+})
