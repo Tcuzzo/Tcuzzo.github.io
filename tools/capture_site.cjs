@@ -138,11 +138,43 @@ async function main() {
           });
           assert.ok(Math.abs(playback - 18) < 0.05);
           await page.waitForFunction(() => document.querySelector('.hero-film video').currentTime > 0.12, {timeout: 10000});
-          await page.$eval(video, v => { v.pause(); v.currentTime = 7; });
-          await page.waitForFunction(() => {
-            const v = document.querySelector('.hero-film video');
-            return !v.seeking && v.paused && Math.abs(v.currentTime - 7) < 0.08 && v.readyState >= 2;
-          }, {timeout: 10000});
+          // The preview server sends whole files without HTTP byte ranges.
+          // First verify network playback, then seek on the same fully cached bytes.
+          const seek = await page.$eval(video, async v => {
+            v.pause();
+            const url = v.currentSrc;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Cannot load the complete film for seeking');
+            const blob = await response.blob();
+            const clip = document.createElement('video');
+            clip.muted = true;
+            const local = URL.createObjectURL(blob);
+            const waitFor = name => new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error('Film failed to reach ' + name)), 12000);
+              clip.addEventListener(name, () => { clearTimeout(timer); resolve(); }, {once:true});
+              clip.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Film could not decode')); }, {once:true});
+            });
+            try {
+              const ready = waitFor('loadeddata');
+              clip.preload = 'auto';
+              clip.src = local;
+              await ready;
+              const sought = waitFor('seeked');
+              clip.currentTime = 16;
+              await sought;
+              return [clip.paused, Math.round(clip.currentTime), clip.videoWidth, clip.videoHeight];
+            } finally {
+              clip.removeAttribute('src');
+              clip.load();
+              URL.revokeObjectURL(local);
+            }
+          });
+          assert.deepEqual(seek, [true, 16, 1280, 720]);
+          // Follow the visible player to the roster even without range requests.
+          await page.$eval(video, async v => { v.playbackRate = 3; await v.play(); });
+          await page.waitForFunction(() => document.querySelector('.hero-film video').currentTime >= 6.3, {timeout: 12000});
+          const at = await page.$eval(video, v => { v.pause(); v.playbackRate = 1; return v.currentTime; });
+          assert.ok(at >= 6.3 && at < 9);
           await page.focus(summary);
           await page.keyboard.press('Space');
           assert.ok(await page.$eval('.hero-film', n => !n.open));
