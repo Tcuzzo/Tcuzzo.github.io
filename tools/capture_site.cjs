@@ -11,6 +11,7 @@ const targets = [
   { name: 'study-trail', page: '/', anchor: '.study-trail', element: true },
   { name: 'study-directory', page: '/research/', anchor: '.paper-nav', element: true },
   { name: 'home-hero', page: '/', anchor: '.site-header' },
+  { name: 'intro-film', page: '/', anchor: '.hero-media', element: true },
   { name: 'builder', page: '/', anchor: '#builder', element: true },
   { name: 'partnerships', page: '/', anchor: '#partnerships', element: true },
   { name: 'hydra-access', page: '/hydra/', anchor: 'header' },
@@ -114,6 +115,40 @@ async function main() {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+        if (target.name === 'intro-film') {
+          const summary = '.hero-film summary';
+          const video = '.hero-film video';
+          await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+          assert.ok(await page.$eval(video, v => !v.autoplay && v.paused && v.controls && v.playsInline));
+          await page.focus(summary);
+          await page.keyboard.press('Enter');
+          await page.waitForSelector(video, { visible: true });
+          const poster = await page.$eval(video, async v => {
+            const img = new Image();
+            img.src = v.poster;
+            await img.decode();
+            return [img.naturalWidth, img.naturalHeight];
+          });
+          assert.deepEqual(poster, [1280, 720]);
+          assert.ok(await page.$eval(video, v => v.paused && v.currentTime === 0));
+          const playback = await page.$eval(video, async v => {
+            v.muted = true;
+            await v.play();
+            return v.duration;
+          });
+          assert.ok(Math.abs(playback - 18) < 0.05);
+          await page.waitForFunction(() => document.querySelector('.hero-film video').currentTime > 0.12, {timeout: 10000});
+          await page.$eval(video, v => { v.pause(); v.currentTime = 7; });
+          await page.waitForFunction(() => {
+            const v = document.querySelector('.hero-film video');
+            return !v.seeking && v.paused && Math.abs(v.currentTime - 7) < 0.08 && v.readyState >= 2;
+          }, {timeout: 10000});
+          await page.focus(summary);
+          await page.keyboard.press('Space');
+          assert.ok(await page.$eval('.hero-film', n => !n.open));
+          await page.keyboard.press('Enter');
+          await page.waitForSelector(video, { visible: true });
+        }
         if (target.name === 'reflex-flow') {
           const toggle = '.reflex-motion__toggle input';
           const motionState = () => page.$eval('.reflex-motion__burst', node =>

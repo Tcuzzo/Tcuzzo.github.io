@@ -1,6 +1,6 @@
 # System Three research release terms · 1.0.0
 
-Copyright © 2026 Truitt Jermaine Cousin, to the extent rights exist in his original contributions. All rights reserved except as stated below. These terms apply only within this System Three research directory.
+Copyright © 2026 Truitt J. Cousin, to the extent rights exist in his original contributions. All rights reserved except as stated below. These terms apply only within this System Three research directory.
 
 ## Manuscript and attribution
 

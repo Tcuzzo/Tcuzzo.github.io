@@ -39,7 +39,7 @@ apart. No color, size, or font is hardcoded in the generator.
 
     python3 tools/render_reflex_seam.py
 
-The landing page uses the light file, because the page paints a light ground. The dark
+The dark landing page keeps the technical map on its own light canvas. The dark
 file is for the sibling repositories' READMEs, where GitHub flips the theme. Both files
 are copied into `HydraAgent_public`, `bucks`, and `backs-aios-skills` and embedded
 there with `<picture>`.
@@ -74,4 +74,4 @@ GitHub Pages uses main at the repository root. `.nojekyll` preserves the static 
 
 ## Credits
 
-Architecture, story, and BACKS-native work: Truitt Cuzzo. The paper names Matt Pocock, Robert C. Martin, and other published source contributions. Original BACKS hero media is reused from the product. Conceptual imagery is not live runtime evidence. OpenMontage is identified as a fork with an upstream link. Linked projects retain their own licenses; this site does not relicense them.
+Truitt J. Cousin (“Cuzzo”) leads the architecture and the independent research behind BACKS. His projects are separate from his employment and education. The paper names Matt Pocock, Robert C. Martin, and other published source contributions. The 18-second silent film combines the original BACKS portrait and current product avatars in a fictional file review. The example result is illustrative. The film uses native controls, an accessible description and an MP4 download. The original release is preserved in Git history. Conceptual imagery is not live runtime evidence. OpenMontage is identified as a fork with an upstream link. Linked projects retain their own licenses; this site does not relicense them.
