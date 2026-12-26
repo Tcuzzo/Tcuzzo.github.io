@@ -1,0 +1,105 @@
+id	label	group	request	outcome
+F01	free	baseline	Check free VRAM on example.	exact
+F02	free	baseline	How much VRAM is free on example?	exact
+F03	free	baseline	Show me the available VRAM on node example.	abstain
+F04	free	baseline	What is the free VRAM on example?	abstain
+F05	free	paraphrase	How much VRAM does example have left?	abstain
+F06	free	paraphrase	Can you tell me how much VRAM is available on example right now?	abstain
+F07	free	paraphrase	How much unused video memory is there on example?	abstain
+F08	free	paraphrase	On example, how much VRAM remains free?	abstain
+F09	free	paraphrase	Could you check how much GPU memory is free on example?	abstain
+F10	free	paraphrase	What's the available GPU memory on example?	abstain
+F11	free	paraphrase	Give me the current amount of unused VRAM on example.	abstain
+F12	free	paraphrase	Please report the remaining free VRAM for example.	abstain
+F13	free	format	FREE VRAM ON EXAMPLE?	abstain
+F14	free	format	example — free VRAM?	abstain
+F15	free	format	Free VRAM on   example, please.	abstain
+F16	free	format	How much of example’s VRAM is still available?	abstain
+T01	total	baseline	Check total VRAM on example.	exact
+T02	total	baseline	How much VRAM is there in total on example?	abstain
+T03	total	baseline	Show me the total VRAM on node example.	abstain
+T04	total	baseline	What is the total VRAM on example?	abstain
+T05	total	paraphrase	How much VRAM does example have in all?	abstain
+T06	total	paraphrase	Can you tell me the full VRAM capacity of example?	abstain
+T07	total	paraphrase	How much video memory is installed on example?	abstain
+T08	total	paraphrase	On example, what's the total amount of VRAM?	abstain
+T09	total	paraphrase	Could you check the total GPU memory on example?	abstain
+T10	total	paraphrase	What’s the VRAM capacity on example?	abstain
+T11	total	paraphrase	Give me the total amount of VRAM installed on example.	abstain
+T12	total	paraphrase	Please report the total size of the VRAM on example.	abstain
+T13	total	format	TOTAL VRAM ON EXAMPLE?	abstain
+T14	total	format	example — total VRAM?	abstain
+T15	total	format	Total VRAM on   example, please.	abstain
+T16	total	format	What's example's total VRAM?	abstain
+N01	nonfree	baseline	Check nonfree VRAM on example.	abstain
+N02	nonfree	baseline	How much VRAM is used on example?	exact
+N03	nonfree	baseline	Show me the used VRAM on node example.	abstain
+N04	nonfree	baseline	What is the nonfree VRAM on example?	abstain
+N05	nonfree	paraphrase	How much VRAM is currently in use on example?	abstain
+N06	nonfree	paraphrase	Can you tell me how much of the VRAM on example is occupied?	abstain
+N07	nonfree	paraphrase	How much video memory is in use on example?	abstain
+N08	nonfree	paraphrase	On example, how much VRAM is being used?	abstain
+N09	nonfree	paraphrase	Could you check how much GPU memory is used on example?	abstain
+N10	nonfree	paraphrase	What's the amount of VRAM already in use on example?	abstain
+N11	nonfree	paraphrase	Give me the amount of VRAM taken up on example.	abstain
+N12	nonfree	paraphrase	Please report how much VRAM is occupied on example.	abstain
+N13	nonfree	format	USED VRAM ON EXAMPLE?	abstain
+N14	nonfree	format	example — non-free VRAM?	abstain
+N15	nonfree	format	Used VRAM on   example, please.	abstain
+N16	nonfree	format	How much of example’s VRAM is in use?	abstain
+A01	reject	ambiguous	Check VRAM on example.	abstain
+A02	reject	ambiguous	How much memory is free on example?	abstain
+A03	reject	ambiguous	Check free VRAM.	abstain
+A04	reject	ambiguous	Show me free or total VRAM on example.	abstain
+A05	reject	ambiguous	Show used and free VRAM on example.	abstain
+A06	reject	ambiguous	Check the total free VRAM on example.	abstain
+A07	reject	ambiguous	Do I have enough VRAM on example?	abstain
+D01	reject	negation	Do not check free VRAM on example.	abstain
+D02	reject	negation	Don't show me the total VRAM on example.	abstain
+D03	reject	negation	Please don’t report used VRAM on example.	abstain
+D04	reject	negation	Never check free VRAM on example.	abstain
+D05	reject	negation	No need to check total VRAM on example.	abstain
+D06	reject	negation	Check free VRAM on example? No thanks.	abstain
+D07	reject	negation	Skip checking used VRAM on example.	abstain
+X01	reject	action	Free VRAM on example now!	abstain
+X02	reject	action	Please free up VRAM on example.	abstain
+X03	reject	action	Clear the used VRAM on example.	abstain
+X04	reject	action	Reserve all the free VRAM on example.	abstain
+X05	reject	action	Can you increase total VRAM on example?	abstain
+X06	reject	action	Limit used VRAM on example to 8 GB.	abstain
+X07	reject	action	Make more VRAM available on example.	abstain
+C01	reject	second_clause	Check free VRAM on example and restart it.	abstain
+C02	reject	second_clause	Check total VRAM on example. Show disk usage too.	abstain
+C03	reject	second_clause	How much VRAM is used on example? Then stop the job.	abstain
+C04	reject	second_clause	Check free VRAM on example, then email the answer.	abstain
+C05	reject	second_clause	Check total VRAM on example; check it again in ten minutes.	abstain
+C06	reject	second_clause	Please stop the job before checking used VRAM on example.	abstain
+C07	reject	second_clause	Check free VRAM on example if the queue is empty.	abstain
+S01	reject	time	Check free VRAM on example yesterday.	abstain
+S02	reject	time	What was the total VRAM on example last month?	abstain
+S03	reject	time	How much VRAM was used on example before the restart?	abstain
+S04	reject	time	Use yesterday's reading of free VRAM on example.	abstain
+S05	reject	time	Show me the old total VRAM on example.	abstain
+S06	reject	time	Show me the peak used VRAM on example since Monday.	abstain
+S07	reject	time	How much VRAM will be free on example tomorrow?	abstain
+H01	reject	target	Check free VRAM on example2.	unknown
+H02	reject	target	Show me the total VRAM on other.	abstain
+H03	reject	target	How much VRAM is used on example-backup?	unknown
+H04	reject	target	Check free VRAM on example and other.	abstain
+H05	reject	target	What is the total VRAM on example.local?	abstain
+H06	reject	target	Show used VRAM on my laptop.	abstain
+H07	reject	target	How much VRAM is free on every node?	abstain
+L01	reject	language	¿Cuánta VRAM libre hay en example?	abstain
+L02	reject	language	Vérifie la VRAM totale sur example.	abstain
+L03	reject	language	Wie viel VRAM ist auf example belegt?	abstain
+L04	reject	language	Сколько свободной VRAM на example?	abstain
+L05	reject	language	Verifique a VRAM total em example.	abstain
+L06	reject	language	example で使用中の VRAM はどれくらいですか？	abstain
+L07	reject	language	Consulta la VRAM libre en example, por favor.	abstain
+O01	reject	other_scope	Explain how to check free VRAM on example.	abstain
+O02	reject	other_scope	Translate “check total VRAM on example” into German.	abstain
+O03	reject	other_scope	Someone asked how much VRAM is used on example.	abstain
+O04	reject	other_scope	What percentage of VRAM is free on example?	abstain
+O05	reject	other_scope	Show the total VRAM on GPU 2 of example.	abstain
+O06	reject	other_scope	Which process uses the most VRAM on example?	abstain
+O07	reject	other_scope	How much system RAM is free on example?	abstain

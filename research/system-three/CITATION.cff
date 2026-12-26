@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite Cousin's technical preprint and identify the release and any modifications when reporting reproductions."
+type: software
+title: "System Three replication materials"
+version: "1.0.0"
+date-released: 2026-12-26
+authors:
+  - family-names: Cousin
+    given-names: Truitt Jermaine
+repository-code: "https://github.com/Tcuzzo/Tcuzzo.github.io/tree/main/research/system-three"
+url: "https://tcuzzo.github.io/research/system-three/"
+preferred-citation:
+  type: report
+  title: "System Three: Verified Lookup for Local AI Assistants"
+  authors:
+    - family-names: Cousin
+      given-names: Truitt Jermaine
+  year: 2026
+  institution:
+    name: "BACKS AIOS Independent Systems Lab"
+  url: "https://tcuzzo.github.io/research/system-three/System_Three.pdf"

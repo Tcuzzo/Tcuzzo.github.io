@@ -1,0 +1,374 @@
+{
+  "by_workload": {
+    "hot": {
+      "bitmap": {
+        "median_us": 5.0925,
+        "p95_us": 240.939
+      },
+      "grouped": {
+        "median_us": 10.1505,
+        "p95_us": 901.714
+      },
+      "returned_ids": 106542,
+      "sqlite": {
+        "median_us": 13.85,
+        "p95_us": 1202.063
+      },
+      "trials": 900
+    },
+    "uniform": {
+      "bitmap": {
+        "median_us": 3.248,
+        "p95_us": 4.514
+      },
+      "grouped": {
+        "median_us": 9.241,
+        "p95_us": 12.898
+      },
+      "returned_ids": 2340,
+      "sqlite": {
+        "median_us": 9.0555,
+        "p95_us": 16.028
+      },
+      "trials": 900
+    }
+  },
+  "cells": [
+    {
+      "build_ms": {
+        "bitmap": 175.923264,
+        "grouped": 170.314475,
+        "sqlite": 216.417124
+      },
+      "build_order": [
+        "sqlite",
+        "grouped",
+        "bitmap"
+      ],
+      "eligible_rows": 75031,
+      "input_validation_ms": 139.203998,
+      "largest_group": 99,
+      "ordered_oracle_sha256": "d882e4c6115424bbb52058f668d289ade9b4c36e77b357fa29b027195cd11747",
+      "queries_key00": 0,
+      "seed": 4261,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3721216
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9134476
+        },
+        "sqlite": {
+          "database_page_bytes": 1220608,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 3.3255,
+          "p95_us": 4.499
+        },
+        "grouped": {
+          "median_us": 9.01,
+          "p95_us": 12.242
+        },
+        "returned_ids": 816,
+        "sqlite": {
+          "median_us": 9.132,
+          "p95_us": 15.669
+        },
+        "trials": 300
+      },
+      "workload": "uniform"
+    },
+    {
+      "build_ms": {
+        "bitmap": 134.375587,
+        "grouped": 128.262611,
+        "sqlite": 216.110091
+      },
+      "build_order": [
+        "sqlite",
+        "grouped",
+        "bitmap"
+      ],
+      "eligible_rows": 75033,
+      "input_validation_ms": 124.338133,
+      "largest_group": 15197,
+      "ordered_oracle_sha256": "6d6481d7b6d341643c023dd7cab4523b0f7fb06d2ab1d004b7f5503d3f57e92b",
+      "queries_key00": 56,
+      "seed": 4261,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3720644
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9135904
+        },
+        "sqlite": {
+          "database_page_bytes": 1208320,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 4.661,
+          "p95_us": 224.608
+        },
+        "grouped": {
+          "median_us": 9.492,
+          "p95_us": 798.093
+        },
+        "returned_ids": 32046,
+        "sqlite": {
+          "median_us": 12.54,
+          "p95_us": 1103.17
+        },
+        "trials": 300
+      },
+      "workload": "hot"
+    },
+    {
+      "build_ms": {
+        "bitmap": 148.810168,
+        "grouped": 134.561667,
+        "sqlite": 218.068055
+      },
+      "build_order": [
+        "grouped",
+        "sqlite",
+        "bitmap"
+      ],
+      "eligible_rows": 74802,
+      "input_validation_ms": 120.948091,
+      "largest_group": 112,
+      "ordered_oracle_sha256": "26227cb5cd9f0a5ce1ef4cc047e34a995d4c88975daf199ce4b14df5c833e807",
+      "queries_key00": 0,
+      "seed": 2026,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3712704
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9103220
+        },
+        "sqlite": {
+          "database_page_bytes": 1236992,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 2.985,
+          "p95_us": 4.296
+        },
+        "grouped": {
+          "median_us": 8.883,
+          "p95_us": 11.909
+        },
+        "returned_ids": 765,
+        "sqlite": {
+          "median_us": 8.8215,
+          "p95_us": 14.951
+        },
+        "trials": 300
+      },
+      "workload": "uniform"
+    },
+    {
+      "build_ms": {
+        "bitmap": 144.878323,
+        "grouped": 113.813138,
+        "sqlite": 201.600244
+      },
+      "build_order": [
+        "grouped",
+        "sqlite",
+        "bitmap"
+      ],
+      "eligible_rows": 74795,
+      "input_validation_ms": 135.841772,
+      "largest_group": 15005,
+      "ordered_oracle_sha256": "03b42685bde882f3392eaa1deac0808c55d92b39a6b1b159e02e0684a021bc1a",
+      "queries_key00": 66,
+      "seed": 2026,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3697076
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9092808
+        },
+        "sqlite": {
+          "database_page_bytes": 1208320,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 5.4835,
+          "p95_us": 247.912
+        },
+        "grouped": {
+          "median_us": 10.7125,
+          "p95_us": 1116.366
+        },
+        "returned_ids": 37554,
+        "sqlite": {
+          "median_us": 14.94,
+          "p95_us": 1405.86
+        },
+        "trials": 300
+      },
+      "workload": "hot"
+    },
+    {
+      "build_ms": {
+        "bitmap": 202.903768,
+        "grouped": 233.930924,
+        "sqlite": 382.12438
+      },
+      "build_order": [
+        "grouped",
+        "sqlite",
+        "bitmap"
+      ],
+      "eligible_rows": 75003,
+      "input_validation_ms": 232.266487,
+      "largest_group": 105,
+      "ordered_oracle_sha256": "bf62554e3f349867c587546d881c243910524c389c5a4fd612bd41401401ba83",
+      "queries_key00": 1,
+      "seed": 7319,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3717952
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9124300
+        },
+        "sqlite": {
+          "database_page_bytes": 1253376,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 3.364,
+          "p95_us": 4.784
+        },
+        "grouped": {
+          "median_us": 9.9425,
+          "p95_us": 13.912
+        },
+        "returned_ids": 759,
+        "sqlite": {
+          "median_us": 9.177,
+          "p95_us": 17.125
+        },
+        "trials": 300
+      },
+      "workload": "uniform"
+    },
+    {
+      "build_ms": {
+        "bitmap": 135.040118,
+        "grouped": 134.019998,
+        "sqlite": 213.320265
+      },
+      "build_order": [
+        "grouped",
+        "sqlite",
+        "bitmap"
+      ],
+      "eligible_rows": 75027,
+      "input_validation_ms": 128.265832,
+      "largest_group": 14978,
+      "ordered_oracle_sha256": "4ea681fbb2a5ba8589980f61c659978cdff2b819cd92f15dbb0d3b76d73d334a",
+      "queries_key00": 66,
+      "seed": 7319,
+      "storage": {
+        "bitmap": {
+          "python_data_graph_bytes": 3705392
+        },
+        "grouped": {
+          "python_data_graph_bytes": 9121500
+        },
+        "sqlite": {
+          "database_page_bytes": 1208320,
+          "plan": [
+            "SEARCH cards USING PRIMARY KEY (tenant=? AND op=?)"
+          ]
+        }
+      },
+      "timings": {
+        "bitmap": {
+          "median_us": 5.2455,
+          "p95_us": 256.529
+        },
+        "grouped": {
+          "median_us": 10.6495,
+          "p95_us": 902.31
+        },
+        "returned_ids": 36942,
+        "sqlite": {
+          "median_us": 14.476,
+          "p95_us": 1070.946
+        },
+        "trials": 300
+      },
+      "workload": "hot"
+    }
+  ],
+  "environment": {
+    "arch": "x86_64",
+    "implementation": "CPython",
+    "os": "Linux",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "hot_key_only": {
+    "bitmap": {
+      "median_us": 188.581,
+      "p95_us": 333.03
+    },
+    "grouped": {
+      "median_us": 766.4265,
+      "p95_us": 1470.293
+    },
+    "returned_ids": 104962,
+    "sqlite": {
+      "median_us": 1024.762,
+      "p95_us": 1698.079
+    },
+    "trials": 188
+  },
+  "invalid_input_checks_passed": 216,
+  "median_build_ms": {
+    "bitmap": 146.8442455,
+    "grouped": 134.2908325,
+    "sqlite": 216.2636075
+  },
+  "settings": {
+    "n": 100000,
+    "negative_cases_per_engine_per_cell": 12,
+    "repeat": 3,
+    "seeds": [
+      4261,
+      2026,
+      7319
+    ],
+    "trials_per_cell": 300,
+    "warm_per_engine_per_cell": 30
+  },
+  "timed_list_comparisons_passed": 16200
+}

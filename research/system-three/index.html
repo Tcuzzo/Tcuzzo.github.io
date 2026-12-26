@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081327">
+  <title>System Three — Verified lookup for local AI assistants | BACKS AIOS</title>
+  <meta name="description" content="A technical preprint by Truitt Jermaine Cousin comparing three ways to find the same records. Read the paper and rerun the warm, in-memory lookup experiment.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #081327;
+      --ink: #f3f7ff;
+      --soft: #becde3;
+      --blue: #89c5ff;
+      --line: #314664;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--soft);
+      font: 1rem/1.65 system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(90%, 74rem); margin-inline: auto; }
+    h1, h2, p, figure, table { margin: 0; }
+    h1, h2, strong, figcaption { color: var(--ink); }
+    a { color: var(--blue); text-underline-offset: .23em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid #ffdc80; outline-offset: 5px; }
+    header, footer, nav, .brand, .actions, .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem 1.25rem;
+    }
+    header, footer { justify-content: space-between; font-size: .9rem; }
+    header { padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+    .brand { gap: .5rem 1rem; }
+    .brand strong {
+      display: inline-flex;
+      align-items: center;
+      font: 700 1rem var(--mono);
+      letter-spacing: .07em;
+    }
+    .brand strong::before {
+      content: "";
+      width: 1.5rem;
+      height: 1.2rem;
+      margin: 0 .8rem 0 .2rem;
+      transform: skew(-24deg);
+      background: linear-gradient(90deg, #357bec 22%, transparent 22% 39%,
+        #61a7ff 39% 61%, transparent 61% 78%, #b4dcff 78%);
+    }
+    .brand span { border-left: 1px solid var(--line); padding-left: 1rem; }
+    .overview {
+      display: grid;
+      grid-template-columns: 1.14fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      padding-block: clamp(3rem, 6vw, 5.75rem);
+    }
+    .meta, caption {
+      color: var(--blue);
+      font: 600 .76rem/1.6 var(--mono);
+      letter-spacing: .065em;
+      text-transform: uppercase;
+    }
+    .meta { gap: .2rem .85rem; }
+    time { color: var(--soft); }
+    h1 {
+      margin-block: .17em .18em;
+      font: 400 clamp(4rem, 6.95vw, 5.65rem)/1.03 var(--serif);
+      letter-spacing: -.055em;
+    }
+    h1 span { color: #a2cfff; font-style: italic; }
+    .subtitle {
+      color: var(--ink);
+      font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+      letter-spacing: -.025em;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    .takeaway { margin-block: 1.5rem 1.85rem; max-width: 48ch; font-size: 1.12rem; }
+    .actions { gap: .85rem 1.5rem; font-weight: 650; }
+    .paper {
+      display: inline-block;
+      color: var(--navy);
+      background: var(--blue);
+      text-decoration: none;
+      border-radius: .3rem;
+      padding: .78rem 1.25rem;
+    }
+    .paper:hover { color: var(--navy); background: #bbdfff; }
+    .review { margin-top: .95rem; font-size: .91rem; }
+    figure {
+      background: #0e1f3b;
+      border: 1px solid var(--line);
+      border-top: 3px solid #519afa;
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+    figcaption { font-size: 1.3rem; font-weight: 600; letter-spacing: -.025em; }
+    figcaption span, .sample { display: block; color: var(--soft); font: 400 .9rem/1.5 system-ui, sans-serif; letter-spacing: 0; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .93rem; }
+    caption { text-align: left; padding: 1.35rem 0 .35rem; }
+    th, td { padding: .32rem 0; }
+    th { width: 11.1em; text-align: left; font-weight: 450; }
+    td:last-child { width: 5.2em; text-align: right; font: .92rem var(--mono); }
+    .bar { display: block; width: var(--pct); height: .66rem; background: #7695c0; }
+    .bitmap { color: var(--ink); }
+    .bitmap th { font-weight: 650; }
+    .bitmap .bar { background: #64c5ff; }
+    .sample { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.25rem; }
+    .context {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.8rem, 4vw, 3.9rem);
+      padding-block: 2.8rem 3.25rem;
+      border-top: 1px solid var(--line);
+    }
+    h2 { font: 400 1.85rem/1.2 var(--serif); letter-spacing: -.025em; margin-bottom: .85rem; }
+    p + p { margin-top: .85rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.9rem 2.5rem; }
+    footer p + p { margin-top: .25rem; }
+    @media (max-width: 62rem) {
+      .page { max-width: 42rem; }
+      .overview, .context { grid-template-columns: 1fr; }
+      .overview { padding-block: 2.75rem; }
+      h1 { font-size: clamp(2.75rem, 13.8vw, 6rem); }
+      .takeaway { max-width: none; }
+      .context { padding-block: 2.2rem; }
+      footer { gap: 1.2rem; }
+    }
+    @media (max-width: 36rem) {
+      header { padding-block: 1.1rem; }
+      .brand { display: grid; gap: .3rem; }
+      .brand span { padding: 0; border: 0; font-size: .81rem; }
+      .meta { display: grid; }
+      .takeaway { font-size: 1.05rem; }
+      th { width: 7.25em; line-height: 1.25; }
+      th, td { padding-block: .5rem; }
+      td:last-child { font-size: .85rem; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .context { gap: 2rem; }
+    }
+    @media (forced-colors: active) {
+      .paper { border: 1px solid LinkText; }
+      .bar { border-bottom: .6rem solid CanvasText; }
+    }
+    @media print {
+      :root { --navy: white; --ink: black; --soft: #333; --blue: #164d83; }
+      .page { width: 100%; max-width: none; }
+      figure { background: transparent; break-inside: avoid; }
+      h1 span { color: var(--blue); }
+      .paper { color: var(--blue); padding: 0; text-decoration: underline; background: none; }
+      .bar { border-bottom: .6rem solid #527293; }
+      .overview, .context { padding-block: 1rem; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><strong>BACKS AIOS</strong><span>Independent systems lab</span></div>
+      <a href="../"><span aria-hidden="true">← </span>Research</a>
+    </header>
+    <main>
+      <div class="overview">
+        <div>
+          <div class="meta">
+            <span>Technical preprint v1.0.0</span>
+            <time datetime="2026-12-26">December 26, 2026</time>
+          </div>
+          <h1>System <span>Three</span></h1>
+          <p class="subtitle">Verified lookup for local AI assistants</p>
+          <p class="takeaway">A bitmap index found the same records in the same order as a direct search.
+            In both tests, its median lookup time was <strong>less than half</strong> that of indexed SQLite.</p>
+          <div class="actions">
+            <a class="paper" href="System_Three.pdf">Read the paper (PDF)</a>
+            <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/tree/main/research/system-three/replication">Replication files<span aria-hidden="true"> ↗</span></a>
+          </div>
+          <p class="review">This preprint has not been peer reviewed.</p>
+        </div>
+        <figure>
+          <figcaption>Median lookup time
+            <span>Microseconds (µs) per lookup · Shorter is faster</span>
+          </figcaption>
+          <!-- All bars use the same 0 to 15 microsecond scale. -->
+          <table>
+            <caption>Uniform keys</caption>
+            <tbody>
+              <tr><th scope="row">Grouped linear masks</th><td aria-hidden="true"><span class="bar" style="--pct:61.607%"></span></td><td>9.241</td></tr>
+              <tr><th scope="row">Indexed SQLite</th><td aria-hidden="true"><span class="bar" style="--pct:60.370%"></span></td><td>9.0555</td></tr>
+              <tr class="bitmap"><th scope="row">Grouped bitmap</th><td aria-hidden="true"><span class="bar" style="--pct:21.653%"></span></td><td>3.248</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>Skewed keys · One key favored</caption>
+            <tbody>
+              <tr><th scope="row">Grouped linear masks</th><td aria-hidden="true"><span class="bar" style="--pct:67.670%"></span></td><td>10.1505</td></tr>
+              <tr><th scope="row">Indexed SQLite</th><td aria-hidden="true"><span class="bar" style="--pct:92.333%"></span></td><td>13.850</td></tr>
+              <tr class="bitmap"><th scope="row">Grouped bitmap</th><td aria-hidden="true"><span class="bar" style="--pct:33.950%"></span></td><td>5.0925</td></tr>
+            </tbody>
+          </table>
+          <p class="sample">Each test used 900 queries on one machine. After warm-up, we timed each query three times per method and took its median. The chart shows the median of those times.</p>
+        </figure>
+      </div>
+      <div class="context">
+        <section>
+          <h2>What we verified</h2>
+          <p>A bitmap uses bits to mark which records meet each condition. We checked all three methods against a direct search of synthetic records. All <strong>16,200 timed results</strong> matched across 1,800 queries.</p>
+        </section>
+        <section>
+          <h2>Where the assistant struggled</h2>
+          <p>In a separate language test, the prototype answered only <strong>4 of 48</strong> intended questions. It answered none of the 56 excluded requests. That makes understanding everyday wording the priority for the next test.</p>
+          <h2>What the timer left out</h2>
+          <p>The timer started with a structured request and an index ready in memory. We skipped setup, interpreting a question and writing an answer. These results cannot tell us how fast an assistant will respond or whether its answer will be true.</p>
+        </section>
+        <section>
+          <h2>Repeat the experiment</h2>
+          <p>Independent replications are welcome. Run the tests with Python 3.12 and compare the ordered record IDs before comparing times.</p>
+          <p>To discuss sponsored validation with a fixed scope, visit <a href="https://github.com/Tcuzzo">Cuzzo on GitHub</a>. Support is not guaranteed.</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <p><strong>Truitt Jermaine Cousin (Cuzzo)</strong> · Concept, architecture and direction</p>
+        <p>OpenAI ChatGPT / Codex · Research and drafting assistance</p>
+      </div>
+      <nav aria-label="Publication information">
+        <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/CREDITS.md">Credits</a>
+        <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/LICENSE.md">License</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
