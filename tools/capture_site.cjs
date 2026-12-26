@@ -8,6 +8,10 @@ const { EXCLUDED_ROUTES, validateRouteCoverage } = require('./discover_routes.cj
 
 const widths = [1440, 390, 320];
 const targets = [
+  { name: 'home-hero', page: '/', anchor: '.site-header' },
+  { name: 'builder', page: '/', anchor: '#builder', element: true },
+  { name: 'partnerships', page: '/', anchor: '#partnerships', element: true },
+  { name: 'hydra-access', page: '/hydra/', anchor: 'header' },
   { name: 'home', page: '/', anchor: '#november-title' },
   { name: 'reflex-flow', page: '/', anchor: '.reflex-motion', element: true },
   { name: 'hydra', page: '/hydra/', anchor: '#routing' },
