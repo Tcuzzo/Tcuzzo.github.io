@@ -24,3 +24,20 @@ test('The series uses the same descriptive titles in both directories',()=>{
   assert.equal(labels(a).length,4)
   assert.deepEqual(labels(a),labels(b))
 })
+test('The builder portrait uses the complete original aspect ratio and no EXIF or XMP metadata',()=>{
+ const h=read('index.html').split('id="builder"')[1].split('</section>')[0]
+ assert.match(h,/src="assets\/truitt-cousin-ptk.webp"[^>]+width="1536" height="2048"/)
+ assert.ok(h.includes('Phi Theta Kappa'))
+ const b=readFileSync(new URL('assets/truitt-cousin-ptk.webp',import.meta.url))
+ assert.equal(b.toString('ascii',8,12),'WEBP')
+ assert.equal(b.length,8+b.readUInt32LE(4))
+ assert.equal(b.readUIntLE(24,3)+1,1536)
+ assert.equal(b.readUIntLE(27,3)+1,2048)
+ for(let i=12;i<b.length;){
+   const chunk=b.toString('ascii',i,i+4)
+   assert.ok(['VP8X','ICCP','VP8 ','VP8L','ALPH'].includes(chunk),chunk)
+   let n=b.readUInt32LE(i+4)
+   i+=8+n+(n&1)
+   assert.ok(i<=b.length)
+ }
+})
