@@ -11,6 +11,9 @@ const targets = [
   { name: 'study-trail', page: '/', anchor: '.study-trail', element: true },
   { name: 'study-directory', page: '/research/', anchor: '.paper-nav', element: true },
   { name: 'home-hero', page: '/', anchor: '.site-header' },
+  { name: 'first-week', page: '/', anchor: '#first-week', element: true },
+  { name: 'lookup-replay', page: '/', anchor: '#example', element: true },
+  { name: 'engineering', page: '/', anchor: '#engineering', element: true },
   { name: 'intro-film', page: '/', anchor: '.hero-media', element: true },
   { name: 'builder', page: '/', anchor: '#builder', element: true },
   { name: 'partnerships', page: '/', anchor: '#partnerships', element: true },
@@ -106,7 +109,7 @@ async function main() {
         const response = await page.goto(`http://127.0.0.1:4187${target.page}`, { waitUntil: 'networkidle0' });
         assert.equal(response.status(), 200, target.name);
         const element = await page.waitForSelector(target.anchor, { visible: true });
-        await element.evaluate(node => node.scrollIntoView({ block: 'start' }));
+        await element.evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
         await page.evaluate(async () => {
           for (const img of document.images) {
             if (img.loading === 'lazy') img.loading = 'eager';
@@ -115,6 +118,41 @@ async function main() {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+        if (target.name === 'lookup-replay') {
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), 'y proximity');
+          const counts = [73, 21, 2, 1];
+          const radios = '#example input[name="trace"]';
+          const checkStage = async stage => {
+            await page.waitForFunction((stage) => {
+              const selected = document.querySelector('#example input[name="trace"]:checked');
+              const slots = [...document.querySelectorAll('#example .punch-plate i')];
+              return selected && Number(selected.value) === stage && slots.length === 73 &&
+                slots.every(slot => Math.abs(Number(getComputedStyle(slot).opacity) -
+                  (Number(slot.dataset.pass) >= stage ? 1 : 0.14)) < 0.01);
+            }, { timeout: 5000 }, stage);
+            const lit = await page.$$eval('#example .punch-plate i', slots =>
+              slots.filter(slot => Number(getComputedStyle(slot).opacity) > 0.9).length);
+            assert.equal(lit, counts[stage]);
+          };
+          await page.focus(radios + '[value="0"]');
+          await checkStage(0);
+          for (let stage = 1; stage <= 3; stage++) {
+            await page.keyboard.press('ArrowRight');
+            await checkStage(stage);
+          }
+          assert.equal(await page.$eval('#example .trace-state', el => el.getAttribute('aria-live')), 'polite');
+          assert.match(await page.$eval('#example .trace-state', el => el.innerText), /record 7481/);
+          await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), 'none');
+          await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+          await page.focus(radios + '[value="0"]');
+          await page.keyboard.press('Space');
+          await checkStage(0);
+          await page.evaluate(() => {
+            document.activeElement.blur();
+            document.querySelector('#example').scrollIntoView({ block: 'start', behavior: 'instant' });
+          });
+        }
         if (target.name === 'intro-film') {
           const summary = '.hero-film summary';
           const video = '.hero-film video';
@@ -136,7 +174,7 @@ async function main() {
             await v.play();
             return v.duration;
           });
-          assert.ok(Math.abs(playback - 18) < 0.05);
+          assert.ok(Math.abs(playback - 28) < 0.05);
           await page.waitForFunction(() => document.querySelector('.hero-film video').currentTime > 0.12, {timeout: 10000});
           // The preview server sends whole files without HTTP byte ranges.
           // First verify network playback, then seek on the same fully cached bytes.
@@ -170,7 +208,7 @@ async function main() {
             }
           });
           assert.deepEqual(seek, [true, 16, 1280, 720]);
-          // Follow the visible player to the roster even without range requests.
+          // Follow the visible player to the exploded assembly even without range requests.
           await page.$eval(video, async v => { v.playbackRate = 3; await v.play(); });
           await page.waitForFunction(() => document.querySelector('.hero-film video').currentTime >= 6.3, {timeout: 12000});
           const at = await page.$eval(video, v => { v.pause(); v.playbackRate = 1; return v.currentTime; });

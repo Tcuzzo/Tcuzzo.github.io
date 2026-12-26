@@ -5,7 +5,7 @@
   <nav aria-label="Main navigation">
     <a href="research/">Research</a><a href="hydra/">Hydra</a><a href="#builder">About me</a><a href="#partnerships">Work with me</a>
     <details class="more-nav"><summary>Explore</summary>
-      <div><a href="#seam-title">The Reflex Seam</a><a href="novel/">The novella</a><a href="bartimaeus/">Bartimaeus</a><a href="#public-projects">Public code</a></div>
+      <div><a href="#first-week">How it started</a><a href="#example">Replay the lookup</a><a href="#seam-title">The Reflex Seam</a><a href="novel/">The novella</a><a href="bartimaeus/">Bartimaeus</a><a href="#public-projects">Public code</a></div>
     </details>
   </nav>
 </header>
@@ -14,8 +14,8 @@
   <div class="hero-copy">
     <h1 id="hero-title">B.A.C.K.S</h1>
     <p class="hero-thesis">The machine that meets the human.</p>
-    <p class="hero-description">“Check this for me. Don’t change anything.”</p>
-    <p class="hero-explain">Tell BACKS what you need in your own words. It finds the right skills and checks what you’ve allowed before it acts.</p>
+    <p class="hero-description">Who checks the answer?</p>
+    <p class="hero-explain">Ask in your own words. BACKS finds the records that matter, checks which actions you’ve allowed and brings the evidence back to you.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="hydra/">Try HydraAgent <span aria-hidden="true">→</span></a>
       <a class="button button-secondary" href="research/">Read the research <span aria-hidden="true">→</span></a>
@@ -25,20 +25,71 @@
   <figure id="film" class="hero-media">
     <details class="hero-film">
       <summary>
-        <img class="hero-portrait" src="assets/background.webp" width="1024" height="1536" alt="" fetchpriority="high">
+        <img class="hero-portrait" src="assets/backs-exploded.webp" width="1440" height="1320" alt="" fetchpriority="high">
         <span class="film-cue"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M14 10.5 24 17 14 23.5Z" fill="currentColor"/></svg>
-        <span class="film-open">Watch the film</span><span class="film-close">Close the film</span><time datetime="PT18S">00:18</time></span>
+        <span class="film-open">Watch the film</span><span class="film-close">Close the film</span><time datetime="PT28S">00:28</time></span>
       </summary>
-      <video controls muted playsinline preload="none" width="1280" height="720" poster="assets/backs-film-poster.webp" aria-label="BACKS AIOS — Check this for me, a silent film" aria-describedby="film-text">
+      <video controls muted playsinline preload="none" width="1280" height="720" poster="assets/backs-film-poster.webp" aria-label="BACKS AIOS — Who checks the answer? A silent film" aria-describedby="film-text">
         <source src="assets/backs-hero.mp4" type="video/mp4">
         <a href="assets/backs-hero.mp4">Open the film</a>
       </video>
-      <p class="media-note" id="film-text">In this silent example, T-Grady and Sentry receive a request to check a file. BACKS reports one issue and leaves the file unchanged.</p>
-      <a class="film-download" href="assets/backs-hero.mp4" download="BACKS_AIOS.mp4">Download the film <span>MP4 · 1.7 MB</span></a>
+      <p class="media-note" id="film-text">This silent example opens with the original JARVIS debate. An illustrated computer separates into layers. A replay of one synthetic lookup narrows 100,000 rows to 73, then 21, then 2. One remains, record 7481. <a href="#example">Step through the lookup</a>.</p>
+      <a class="film-download" href="assets/backs-hero.mp4" download="BACKS_Who_Checks_the_Answer.mp4">Download the film <span>MP4 · 2.9 MB</span></a>
     </details>
   </figure>
 </section>
-<section class="seam" aria-labelledby="seam-title"><div class="section-heading"><h2 id="seam-title">The Reflex Seam</h2><p>“Check it for me” and “change it for me” can point to the same file. The model proposes a path. BACKS checks what the person actually authorized before anything changes.</p></div><figure class="reflex-motion">
+<section class="story-origin" id="first-week" aria-labelledby="first-title">
+  <div class="origin-copy">
+    <h2 id="first-title">I made them argue.</h2>
+    <p>Back in December 2025, I had ChatGPT, Claude and Gemini debate a question for three rounds. A Llama model running on Groq called the balls and strikes. I called that first build JARVIS.</p>
+    <p>Then I had a bigger question. If they all agreed and they were all wrong, how would I know?</p>
+    <p>That’s why I want the machine to show me the record.</p>
+    <a class="text-link" href="research/#first-surviving-week">Read the first week of JARVIS →</a>
+  </div>
+  <div class="origin-print">
+    <img loading="lazy" decoding="async" src="assets/background.webp" width="1024" height="1536" alt="The original BACKS portrait, with one blue eye and one amber eye.">
+  </div>
+</section>
+<section class="proof-scene" id="example" aria-labelledby="proof-title">
+  <div>
+    <h2 id="proof-title">One record in 100,000.</h2>
+    <p>Start with a synthetic dataset from the first study. The tenant, operation and version narrow the search to 73 records. Now apply three checks in order.</p>
+    <p>Pick a step to see which records are still in play. Each lit slot represents one record.</p>
+    <a class="text-link" href="research/system-three/">Read the lookup study →</a>
+  </div>
+  <fieldset class="trace-panel">
+    <legend>Replay the filters</legend>
+    <div class="trace-keys">
+      <label><input type="radio" name="trace" value="0" checked><span>73</span>In scope</label>
+      <label><input type="radio" name="trace" value="1"><span>21</span>First</label>
+      <label><input type="radio" name="trace" value="2"><span>2</span>Second</label>
+      <label><input type="radio" name="trace" value="3"><span>1</span>Final</label>
+    </div>
+    <div class="punch-plate" aria-hidden="true">
+          <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="3"></i> <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+          <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+          <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+          <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="1"></i>
+          <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="1"></i>
+          <i data-pass="1"></i> <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+          <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="1"></i> <i data-pass="0"></i> <i data-pass="2"></i> <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+          <i data-pass="0"></i> <i data-pass="0"></i> <i data-pass="0"></i>
+    </div>
+    <div class="trace-state" aria-live="polite" aria-atomic="true">
+      <p>73 records match the scope.</p>
+      <p>21 remain where field 3 is true.</p>
+      <p>2 of those also have field 7 set to true.</p>
+      <p>Only <strong>record 7481</strong> also has field 5 set to false.</p>
+    </div>
+    <details class="trace-source">
+      <summary>How was this checked?</summary>
+      <p>We chose a query with a single result for this illustration. A direct scan and all three lookup methods returned record 7481. This replay shows the order of the checks. The counts describe one lookup. Model accuracy and inference costs need separate tests.</p>
+      <p>Uniform sample, seed 4261, query 7 counting from zero. Tenant 8, operation 56, generation 7. Unknown values fail both true and false checks.</p>
+      <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/replication/film_trace.py">Reproduce this lookup on GitHub ↗</a>
+    </details>
+  </fieldset>
+</section>
+<section class="seam" aria-labelledby="seam-title"><div class="section-heading"><h2 id="seam-title">The Reflex Seam</h2><p>“Check it for me” and “change it for me” can point to the same file. The card points to the information. The runtime checks what you authorized before a tool can act.</p></div><figure class="reflex-motion">
   <div class="reflex-motion__toolbar">
     <span class="reflex-motion__kind">Illustrative sequence</span>
     <label class="reflex-motion__toggle"><input type="checkbox"> Play signal animation (uncheck to stop)</label>
@@ -149,6 +200,24 @@
 </figure>
 
 <details class="seam-map"><summary>Explore the technical Reflex Seam map</summary><figure class="seam-figure"><img src="assets/reflex-seam-light.svg" alt="The Reflex Seam. On the left, a deterministic runtime owns state, files, rules and tests. On the right, a model judgment kernel owns inference, policy, reversibility and priority. A jagged seam runs between them. Decision signals cross from the model to the runtime, and state updates cross back. An unpermitted state change is refused out loud." loading="lazy" width="1280" height="590"><figcaption>Decision signals cross one way. State updates cross back. Nothing crosses unannounced.</figcaption></figure></details><div class="seam-points"><article><h3>Judgment is the model's only job</h3><p>What to try, in what order, when it is finished. Everything a model should never be trusted to hold sits on the other side of the line.</p></article><article><h3>No mock theater</h3><p>A test that passes while the thing is broken is a lie. Tests here assert a real file, a real row, a real lock&mdash;not a stand-in that always agrees.</p></article><article><h3>Builder is not grader</h3><p>The failing test is written first, to prove the behavior is missing. Then the code. Then something that did not write it has to pass it.</p></article></div></section>
+<section id="engineering" class="engineering" aria-labelledby="work-title">
+  <div>
+    <h2 id="work-title">Find the code.<br>Control the change.</h2>
+    <p>Imagine asking, “Where does this file decide which order to accept?” Even in a file thousands of lines long, I want BACKS to bring back the relevant lines and the tests that cover them.</p>
+    <p>I’m extending punch cards from skills to files and the functions inside them. Finding a match gives the model context. Permission to edit stays separate.</p>
+  </div>
+  <div>
+    <dl>
+      <dt>Code Mode</dt><dd>Coordinates a sequence of permitted tool calls. It can find the file, read the relevant lines and run a check.</dd>
+      <dt>Codemod</dt><dd>Applies a specific change to matching code. A preview lets you inspect the difference before an approved edit.</dd>
+    </dl>
+    <details class="trace-source">
+      <summary>What we’re testing next</summary>
+      <p>Same software tasks, same model, same starting files and limits. Compare the model working directly with the model working through BACKS. Count passing tests, unwanted edits, elapsed time and total tokens, including retries and helpers.</p>
+      <p>The goal is to reduce the work each answer requires. The lookup study measures database operations. End-to-end savings are still an open question.</p>
+    </details>
+  </div>
+</section>
 <section id="builder" class="builder-story" aria-labelledby="builder-title">
   <div class="builder-story__copy">
     
@@ -156,7 +225,7 @@
     <p>I’m Truitt J. Cousin. Most people call me Cuzzo. I’m an Army veteran, an IT guy and a proud member of Phi Theta Kappa.</p>
     <p>BACKS is my independent project. I publish the engineering and research on my personal GitHub. I don’t speak for my employer, any school or Phi Theta Kappa.</p>
     <p>When I started over in IT, I wanted to know how much one person could build with a little help. AI let me try an idea, test it and come back with a better question the same day. I also burned a lot of tokens getting there.</p>
-    <p>I want you to be able to say, “Check this for me. Don’t change anything.” If the machine can do that and show you what it checked, we’re getting somewhere.</p>
+    <p>I want you to be able to say, Who checks the answer? If the machine can do that and show you what it checked, we’re getting somewhere.</p>
   <aside class="builder-note" aria-label="Why I build BACKS">I’ve already paid for the trial and error. You shouldn’t have to burn the same tokens.</aside>
   </div>
   <figure class="builder-portrait">
