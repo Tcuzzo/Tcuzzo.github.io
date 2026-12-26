@@ -119,7 +119,9 @@ async function main() {
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
         if (target.name === 'lookup-replay') {
-          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), 'y proximity');
+          // Chrome may serialize the default proximity as the axis alone.
+          assert.match(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), /^y(?: proximity)?$/);
+          assert.equal(await element.evaluate(n => getComputedStyle(n).scrollSnapAlign), 'start');
           const counts = [73, 21, 2, 1];
           const radios = '#example input[name="trace"]';
           const checkStage = async stage => {
