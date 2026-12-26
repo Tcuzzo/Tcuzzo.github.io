@@ -11,6 +11,8 @@ const targets = [
   { name: 'home', page: '/', anchor: '#november-title' },
   { name: 'hydra', page: '/hydra/', anchor: '#routing' },
   { name: 'research', page: '/research/', anchor: '#november-routing' },
+  { name: 'system-three', page: '/research/system-three/', anchor: 'h1', tableLabels: 'chart' },
+  { name: 'skill-selection', page: '/research/system-three/skill-selection.html', anchor: 'h1', tableLabels: 'grid' },
   { name: 'novel', page: '/novel/', anchor: '#title' },
   { name: 'bartimaeus', page: '/bartimaeus/', anchor: 'h1' },
   { name: 'system-one', page: '/research/', anchor: '#system-one' },
@@ -103,7 +105,7 @@ async function main() {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
         await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
-        const metrics = await page.evaluate((standaloneDemo) => {
+        const metrics = await page.evaluate(({ standaloneDemo, tableLabels }) => {
           const overflowingCards = [...document.querySelectorAll('.seam-points')].flatMap(grid => {
             const parent = grid.getBoundingClientRect();
             return [...grid.children].filter(card => {
@@ -114,6 +116,25 @@ async function main() {
           const labeledTables = 'table';
           const unlabeledCells = innerWidth <= 720
             ? [...document.querySelectorAll(labeledTables)].flatMap(table => {
+              // These charts and tables keep visible native labels at narrow widths.
+              if (tableLabels) {
+                const visible = node => node && node.textContent.trim() &&
+                  node.getBoundingClientRect().width > 0 && node.getBoundingClientRect().height > 0 &&
+                  getComputedStyle(node).visibility === 'visible';
+                const rows = [...table.querySelectorAll('tbody tr')];
+                const labels = [...table.querySelectorAll('thead th[scope="col"]')];
+                if (!rows.length) return ['Missing result rows'];
+                if (tableLabels === 'chart' && !visible(table.caption)) return ['Missing chart caption'];
+                return rows.flatMap(row => {
+                  if (!visible(row.querySelector('th[scope="row"]'))) return ['Missing row label'];
+                  const cells = [...row.querySelectorAll('td:not([aria-hidden="true"])')];
+                  if (!cells.length || !cells.every(visible)) return ['Missing visible values'];
+                  if (tableLabels === 'grid' && (labels.length !== row.cells.length || !labels.every(visible))) {
+                    return ['Missing column labels'];
+                  }
+                  return [];
+                });
+              }
               if (standaloneDemo) {
                 const thead = table.querySelector('thead');
                 if (!thead || getComputedStyle(thead).display !== 'none') return [];
@@ -138,7 +159,7 @@ async function main() {
             unlabeledCells,
             title: document.title,
           };
-        }, Boolean(target.standaloneDemo));
+        }, { standaloneDemo: Boolean(target.standaloneDemo), tableLabels: target.tableLabels });
         if (metrics.overflow) {
           const offenders = await page.evaluate(() => [...document.querySelectorAll('body *')]
             .map(node => ({ node, rect: node.getBoundingClientRect() }))

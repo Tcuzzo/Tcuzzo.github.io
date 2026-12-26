@@ -15,6 +15,7 @@ test('dynamic route discovery finds every public index.html including /novel/ an
   const routes = discoverPublicRoutes(repoRoot);
   assert.ok(routes.includes('/'), 'root route / must be discovered');
   assert.ok(routes.includes('/research/'), '/research/ must be discovered');
+  assert.ok(routes.includes('/research/system-three/'));
   assert.ok(routes.includes('/hydra/'), '/hydra/ must be discovered');
   assert.ok(routes.includes('/novel/'), '/novel/ must be discovered');
   assert.ok(routes.includes('/bartimaeus/'), '/bartimaeus/ must be discovered');
@@ -29,6 +30,8 @@ test('capture_site covers all discovered public routes across 320, 390, and 1440
   assert.deepEqual([...capture.widths].sort((a, b) => a - b), [320, 390, 1440]);
   const resolved = capture.resolveTargets(repoRoot);
   const pages = new Set(resolved.map(t => t.page));
+  assert.ok(pages.has('/research/system-three/'));
+  assert.ok(pages.has('/research/system-three/skill-selection.html'));
   assert.ok(pages.has('/novel/'), 'capture_site targets must include /novel/');
   assert.ok(pages.has('/bartimaeus/'), 'capture_site targets must include /bartimaeus/');
   assert.ok(pages.has('/'), 'capture_site targets must include /');
