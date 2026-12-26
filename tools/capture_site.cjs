@@ -13,6 +13,7 @@ const targets = [
   { name: 'research', page: '/research/', anchor: '#november-routing' },
   { name: 'system-three', page: '/research/system-three/', anchor: 'h1', tableLabels: 'chart' },
   { name: 'skill-selection', page: '/research/system-three/skill-selection.html', anchor: 'h1', tableLabels: 'grid' },
+  { name: 'ordered-pairs', page: '/research/system-three/ordered-pairs.html', anchor: 'h1' },
   { name: 'novel', page: '/novel/', anchor: '#title' },
   { name: 'bartimaeus', page: '/bartimaeus/', anchor: 'h1' },
   { name: 'system-one', page: '/research/', anchor: '#system-one' },

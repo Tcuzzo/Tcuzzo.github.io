@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Three: When the Order of Two Cards Matters | Truitt Jermaine Cousin</title>
+  <meta name="author" content="Truitt Jermaine Cousin">
+  <meta name="description" content="A synthetic study of ordered card operations, with a complete scan and a compact representation of selected links.">
+  <meta name="theme-color" content="#081322">
+  <link rel="canonical" href="https://tcuzzo.github.io/research/system-three/ordered-pairs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BACKS AIOS">
+  <meta property="og:url" content="https://tcuzzo.github.io/research/system-three/ordered-pairs.html">
+  <meta property="og:title" content="System Three: When the Order of Two Cards Matters">
+  <meta property="og:description" content="Reversing two operations changed the result in 6,930 of 9,261 synthetic triples.">
+  <meta property="og:image" content="https://tcuzzo.github.io/research/system-three/ordered-pairs.png">
+  <meta property="og:image:alt" content="System Three ordered pairs by Truitt Jermaine Cousin">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="System Three: When the Order of Two Cards Matters">
+  <meta name="twitter:description" content="An exhaustive synthetic scan of two card operations in both orders.">
+  <meta name="twitter:image" content="https://tcuzzo.github.io/research/system-three/ordered-pairs.png">
+  <meta name="twitter:image:alt" content="System Three ordered pairs by Truitt Jermaine Cousin">
+  <style>
+    :root{color-scheme:dark;--bg:#081322;--paper:#f1f6ff;--ink:#c1cfe3;--blue:#72ddff;--amber:#ffc391;--line:#304760;--mono:ui-monospace,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 83% 0%,#102944 0%,transparent 46rem),var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .page{width:min(73rem,91%);margin-inline:auto}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.23em}
+    a:hover{color:white}a:focus-visible{outline:3px solid var(--amber);outline-offset:5px}
+    nav,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    nav{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+    .brand{gap:.7rem;color:var(--paper);font-weight:800;letter-spacing:.1em;text-decoration:none}
+    .brand svg{width:1.5rem;height:1.5rem;color:var(--blue)}
+    .links{gap:.65rem 1.6rem;font-size:.92rem}
+    h1,h2,h3,p,figure{margin:0}h1,h2,h3,strong{color:var(--paper)}
+    .hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(3rem,6vw,5rem) 0}
+    .kicker,figcaption,.eyebrow{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--blue)}
+    h1{font-size:clamp(2.3rem,4.3vw,3.75rem);letter-spacing:-.046em;line-height:1.075;text-wrap:balance;margin:1.15rem 0 1.25rem}
+    h1 span{display:block;color:var(--blue);font:500 .48em/1.35 var(--mono);letter-spacing:-.035em;margin-bottom:.5rem}
+    .byline{line-height:1.55}.byline strong{display:block;font-size:1.12rem}
+    .lead{font-size:clamp(1.08rem,1.55vw,1.25rem);line-height:1.5;max-width:49ch;margin:1.45rem 0}
+    .primary{display:inline-flex;gap:1rem;align-items:center;text-decoration:none;background:var(--blue);color:#06192d;font-weight:750;padding:.82rem 1.16rem;border-radius:.38rem}
+    .primary:hover{background:#bcf0ff;color:#06192d}
+    small{display:block;font-size:.86rem;line-height:1.5;color:#afc2dc;margin-top:.85rem}
+    figure{min-width:0;background:#0e2035;border:1px solid #3c5877;padding:clamp(1.05rem,2.8vw,2rem);border-radius:1rem;box-shadow:0 1.1rem 3rem #030b165e}
+    figcaption{color:var(--ink)}
+    .pair{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.25rem}
+    h3{font-size:1.13rem;line-height:1.36}
+    .steps{display:grid;gap:.45rem;margin-top:.7rem;font: .9rem/1.5 var(--mono);overflow-wrap:anywhere}
+    .step{padding:.55rem .7rem;border:1px solid var(--line);border-radius:.35rem}
+    .result{color:var(--blue);font-weight:700}.empty{color:var(--amber)}
+    .results,.closing{display:grid;grid-template-columns:1fr 1.68fr;gap:clamp(1.75rem,5vw,4rem);align-items:start;padding:clamp(2.7rem,5vw,4rem) 0}
+    .results{border-block:1px solid var(--line)}
+    h2{font-size:clamp(1.8rem,3.1vw,2.4rem);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+    h2+p,.closing p+p{margin-top:1rem}
+    .metric{padding:1rem 0;border-bottom:1px solid var(--line)}
+    .metric:first-child{padding-top:0}.metric:last-child{border-bottom:0}
+    .number{display:block;color:var(--blue);font:700 clamp(1.8rem,4vw,3rem)/1.15 var(--mono);overflow-wrap:anywhere}
+    .closing p{max-width:64ch}
+    .resources{margin:1rem 0 0;padding-left:1.25rem}
+    footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;font-size:.9rem}
+    @media(max-width:58rem){.hero,.results,.closing{grid-template-columns:minmax(0,1fr)}.page{max-width:42rem}h1{font-size:clamp(2rem,7vw,3.25rem)}.hero{gap:2rem}.lead{max-width:none}}
+    @media(max-width:34rem){nav{gap:.75rem;padding:1rem 0}.links{font-size:.87rem;gap:.6rem 1.2rem}.hero{padding:2.2rem 0}}
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Research">
+    <a class="brand" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1 2h5v5H1zm0 8h5v5H1zm0 8h5v5H1zM9 2h5v5H9zm0 16h5v5H9zm8-8h5v5h-5z"/></svg>BACKS AIOS</a>
+    <div class="links"><a href="../">Research &amp; origin story</a><a href="./">Study 1</a><a href="skill-selection.html">Study 2</a></div>
+  </nav>
+  <main itemscope itemtype="https://schema.org/ScholarlyArticle">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">Independent technical preprint · v1.0.0</p>
+        <h1 id="title" itemprop="headline"><span>System Three:</span> When the Order of Two Cards Matters</h1>
+        <p class="byline"><strong itemprop="author">Truitt Jermaine Cousin</strong>Architect of BACKS AIOS · <time itemprop="datePublished" datetime="2026-12-26">December 26, 2026</time></p>
+        <p class="lead">Two cards can produce different results when their order changes. In an exhaustive synthetic scan, reversing the operations changed the result in <strong>6,930 of 9,261 triples</strong>.</p>
+        <a class="primary" href="System_Three_Ordered_Pairs.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a>
+        <small>This preprint has not been peer reviewed.</small>
+      </div>
+      <figure aria-labelledby="figure-title">
+        <figcaption id="figure-title">Same input, different order</figcaption>
+        <small>A averages the values into one value. F keeps values strictly above 10. Both start with 2, 8, and 20.</small>
+        <div class="pair">
+          <h3>A → F</h3>
+          <div class="steps">
+            <div class="step">A · (2, 8, 20) → 10</div>
+            <div class="step empty">F · 10 → empty</div>
+          </div>
+        </div>
+        <div class="pair">
+          <h3>F → A</h3>
+          <div class="steps">
+            <div class="step">F · (2, 8, 20) → 20</div>
+            <div class="step result">A · 20 → 20</div>
+          </div>
+        </div>
+      </figure>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <div>
+        <h2 id="results-title">What the scan measures</h2>
+        <p>Every ordered triple of integers from 0 through 20 was checked in both operation orders. This is a synthetic test of operation order. It does not measure language accuracy.</p>
+      </div>
+      <div>
+        <div class="metric"><span class="number">6,930 / 9,261</span>Triples with different results after reversing the operations.</div>
+        <div class="metric"><span class="number">10 billion</span>Ordered pairs including repeats for 100,000 records. An identifier for each pair needs 34 bits.</div>
+        <div class="metric"><span class="number">1.6 million</span>Links with 16 distinct outgoing neighbors per record. A global link ID needs 21 bits. With the first card fixed, the 16 choices need only four bits.</div>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="limits">
+      <h2 id="limits">Scope and replication</h2>
+      <div>
+        <p>Cards describe information. The runtime decides permissions separately. The link counts and bit widths describe representation sizes, with no claim about inference speed or token use.</p>
+        <p>In this study a card is a record in external memory. Similarity can suggest what belongs together. The order specifies which operation comes first.</p>
+        <ul class="resources">
+          <li><a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/replication/ordered_pairs.py">Python calculator</a></li>
+          <li><a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/replication/pairscan.cpp">C++ scan</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 Truitt Jermaine Cousin</span>
+    <div class="links">
+      <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/CREDITS.md">Credits &amp; lineage</a>
+      <a href="https://github.com/Tcuzzo/Tcuzzo.github.io/blob/main/research/system-three/LICENSE.md">Release terms</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
