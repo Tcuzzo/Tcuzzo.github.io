@@ -1,6 +1,6 @@
-# Wiregrass Cleaning Co. — Client Handoff Guide
+# Wiregrass Cleaning Co.: Client Handoff Guide
 
-Welcome to your new cleaning website. Everything on the site — rate tables, 60% deposit calculator, plain-English agreement, signature pad, and booking calendar — runs from one clean `site/` folder with zero server fees.
+Welcome to your new cleaning website. Everything on the site runs from one clean `site/` folder with zero server fees, covering rate tables, a 60% deposit calculator, a plain-English agreement, a signature pad and a booking calendar.
 
 ---
 
@@ -43,7 +43,7 @@ Right now, when a customer finishes booking (`function submitBooking()` in `app.
      <a class="btn btn-primary" href="https://buy.stripe.com/YOUR_LINK" target="_blank" rel="noopener">Pay 60% Deposit Now</a>
      ```
 
-### Connect Automatic Booking Emails (Formspree or Web3Forms — Free Tier)
+### Connect Automatic Booking Emails (Formspree or Web3Forms, Free Tier)
 Instead of relying on the customer's email app to open a `mailto:` draft, send booking requests straight to your inbox automatically:
 - **Formspree** ([formspree.io](https://formspree.io), free tier: 50 bookings/month):
   1. Create a free Formspree account and point a new form to your business email.

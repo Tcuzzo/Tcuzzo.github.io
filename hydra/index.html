@@ -32,7 +32,7 @@
 <p class="note">The <a href="https://github.com/Tcuzzo/HydraAgent_public/pull/69">standalone correction and console repair</a> merged on November 26, 2026, Eastern time. The landed source tree matches the independently checked VM run below.</p>
 <p><strong>Public Hydra stands alone.</strong> You supply its model connection and workspace. It does not need the private BACKS platform. The BACKS-connected Hydra peer is a separate private deployment, as is CuzzoClaw. This guide describes the public agent.</p>
 <p>Hydra does not contain an AI model. It can use a model running on your computer or a cloud provider you configure. Installing Hydra also does not install a large-model inference engine, download model weights, or make a model fit your hardware.</p>
-<figure><img alt="A goal enters the standalone Hydra agent. Your configuration selects a local Ollama model or a directly configured cloud model. Hydra checks proposed tool actions against its policy, runs permitted actions in your workspace, and returns an answer with recorded results." src="figures/overview.svg"/><figcaption>You choose the model connection. Hydra carries the task, tools, policy and evidence.</figcaption></figure>
+<figure><img alt="A goal enters the standalone Hydra agent. Your configuration selects a local Ollama model or a directly configured cloud model. Hydra checks proposed tool actions against its policy, runs permitted actions in your workspace, and returns an answer with recorded results." src="figures/overview.svg"/><figcaption>Pick the model connection. Hydra handles the task, tools, policy and evidence from there.</figcaption></figure>
 
 <h2 id="needs">What you need</h2>
 <h3>Required</h3>
@@ -61,10 +61,10 @@
 <tr><td data-label="Placeholder"><code>&lt;base-url&gt;</code>, <code>&lt;key-env&gt;</code></td><td data-label="Meaning">Your selected model endpoint and the name of its key setting.</td><td data-label="Where it belongs">The relevant provider configuration. A key-setting name is not the secret value.</td></tr>
 <tr><td data-label="Placeholder"><code>&lt;workspace&gt;</code></td><td data-label="Meaning">The folder where you want Hydra to work.</td><td data-label="Where it belongs">Your task’s working directory and policy settings.</td></tr>
 </tbody></table>
-<p class="note">Use the <a href="https://github.com/Tcuzzo/HydraAgent_public/blob/main/QUICKSTART.md">current quickstart</a> for exact commands. <code>HYDRA_ENV_DIR</code> can change where provider files are read. Keep that location outside your repository when it contains keys.</p>
+<p class="note">Use the <a href="https://github.com/Tcuzzo/HydraAgent_public/blob/main/QUICKSTART.md">current quickstart</a> for exact commands. <code>HYDRA_ENV_DIR</code> controls where Hydra reads provider files, so keep key-bearing directories outside your repository.</p>
 
 <h2 id="request">A request, step by step</h2>
-<p>Your task and provider configuration enter Hydra together. The model can answer directly or propose a tool action. Hydra validates that proposal and applies its policy before a tool runs. The tool’s actual result returns to the task loop; the model then continues within the configured limits.</p>
+<p>Your task and provider config go in together. The model answers directly or proposes a tool call, and Hydra validates that proposal against your policy before any tool runs. Real results come back to the task loop, and the model continues inside your limits.</p>
 <figure><img alt="Sequence chart. You give Hydra a task. Hydra resolves your configured provider and asks that model. A proposed tool action goes through Hydra validation and policy. The tool runs in the workspace and returns its actual result. Hydra sends that result back to the model, then returns the final answer and recorded effects." src="figures/request-flow.svg"/><figcaption>The model proposes work. The local execution path must check it and preserve what really happened.</figcaption></figure>
 
 <h2 id="routing">Models, decisions and tools</h2>

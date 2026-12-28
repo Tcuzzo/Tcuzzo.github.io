@@ -1,4 +1,4 @@
-# BACKS AIOS — public website
+# BACKS AIOS public website
 
 The hero, the Reflex Seam section, the Bartimaeus locked research preview link, and the public project directory are in
 `index.html`. The illustrated research paper is in `research/index.html`. The plain-English HydraAgent
@@ -19,11 +19,11 @@ time to static SVG in `hydra/figures/`, with every color and the font stack read
 It needs Node (`npx` fetches the Mermaid CLI) and a Chrome or Chromium. Commit the
 regenerated SVGs with any chart change.
 
-The November 25, 2026 update adds the source-reviewed Kev/Jev/Needle role router,
+The November 25, 2026 update adds the source-reviewed private role router,
 distinguishes it from the adaptive completion router, and links Hydra's merged
 VM-installation evidence. The December 13, 2026 update adds the Pack and
 symbolic-prose convergence framing, a plain-English five-layer Knowledge Graph
-explanation, an honest security and Twingate Zero Trust Network Access overview,
+explanation, an honest security and Zero Trust Network Access overview,
 date-verified December build proof (Forge Mini-IDE, 3-GPU tandem execution,
 Money Man v3 stratified calibration, clean-room FLIP / HOLD counterfactual
 checks, and HydraAgent v1.0.0), and three fresh sanitized guest-mode captures of
@@ -35,18 +35,18 @@ BACKS and CuzzoClaw health is not inferred from public CI or static diagrams.
 `tools/render_reflex_seam.py` renders `assets/reflex-seam-light.svg` and
 `assets/reflex-seam-dark.svg` from `design-tokens.json`. One generator, two themes,
 both resolved from the same `semantic.theme.*` keys, so light and dark cannot drift
-apart. No color, size, or font is hardcoded in the generator.
+apart. Colors, sizes and fonts are all read from the token file instead of being hardcoded.
 
     python3 tools/render_reflex_seam.py
 
 The dark landing page keeps the technical map on its own light canvas. The dark
 file is for the sibling repositories' READMEs, where GitHub flips the theme. Both files
-are copied into `HydraAgent_public`, `bucks`, and `backs-aios-skills` and embedded
+are copied into the public Hydra, BUCKS and skills repositories and embedded
 there with `<picture>`.
 
 ## Check
 
-Run `node --test *.test.mjs` from this directory. Serve this directory with any static HTTP server to preview the real pages. The authored sources need no install, build, or JavaScript to read.
+Run `node --test *.test.mjs` from this directory. Serve this directory with any static HTTP server to preview the real pages. The authored sources run directly in the browser with no install or build step and no required JavaScript.
 
 The static-site workflow checks the committed files before rebuilding the charts,
 then checks the rebuilt site and requires the committed SVGs to match. It uses
@@ -74,6 +74,6 @@ GitHub Pages uses main at the repository root. `.nojekyll` preserves the static 
 
 ## Credits
 
-Truitt J. Cousin (“Cuzzo”) leads the architecture and the independent research behind BACKS. His projects are separate from his employment and education. The paper names Matt Pocock, Robert C. Martin, and other published source contributions. The 28-second silent film *Who checks the answer?* opens with the December 2025 JARVIS account in [the original paper](research/#first-surviving-week). The exploded hardware is an original conceptual rendering. The final sequence replays a deliberately selected single-match query from the synthetic lookup study. The counts describe this query alone. Run `python3 film_trace.py` in `research/system-three/replication` to compare three indexes with the direct scan.
+Truitt J. Cousin (“Cuzzo”) leads the architecture and independent research behind BACKS. All work here is separate from his employment and education. The paper credits Matt Pocock alongside Robert C. Martin and other published sources. The 28-second silent film *Who checks the answer?* opens with the December 2025 JARVIS account in [the original paper](research/#first-surviving-week). The exploded hardware is an original conceptual rendering. The final sequence replays a deliberately selected single-match query from the synthetic lookup study. The counts describe this query alone. Run `python3 film_trace.py` in `research/system-three/replication` to compare three indexes with the direct scan.
 
 The landing page includes native playback controls, a text description, a download and a keyboard-operated replay. Its chapter scroll respects reduced-motion settings. The previous film is preserved in Git history. OpenMontage is identified as a fork with an upstream link. Linked projects retain their own licenses.

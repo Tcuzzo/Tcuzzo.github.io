@@ -1,6 +1,6 @@
-# Standard & Slate Cleaning Co. — Client Handoff Guide
+# Standard & Slate Cleaning Co.: Client Handoff Guide
 
-Welcome to your new cleaning website. Everything lives inside this `site/` folder — rate tables, instant 60% deposit estimator, booking calendar, and plain-English agreement with digital signature. There is no server to pay for and no monthly website fee.
+Welcome to your new cleaning website. Everything lives inside this `site/` folder: rate tables, an instant 60% deposit estimator, a booking calendar and a plain-English agreement with digital signature. There is no server to pay for and no monthly website fee.
 
 ---
 
@@ -41,7 +41,7 @@ Right now, when a customer signs the agreement, the page builds a signed receipt
      <a class="btn btn--primary" href="https://buy.stripe.com/YOUR_LINK" target="_blank" rel="noopener">Pay 60% Deposit Online</a>
      ```
 
-### Connect Live Booking Email Alerts (Formspree or Web3Forms — Free Tier)
+### Connect Live Booking Email Alerts (Formspree or Web3Forms, Free Tier)
 So every signed booking lands straight in your inbox instead of staying only on the customer's screen:
 - **Formspree** ([formspree.io](https://formspree.io), free up to 50 bookings/month):
   1. Sign up and create a new form pointing to your business email.

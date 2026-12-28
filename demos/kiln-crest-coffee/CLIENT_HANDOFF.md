@@ -1,4 +1,4 @@
-# Kiln & Crest Coffee Roasters — Client Handoff Guide
+# Kiln & Crest Coffee Roasters: Client Handoff Guide
 
 Welcome to your new website. Everything you need to run it is inside this `site/` folder. There is no database to manage and no monthly website builder fee.
 
@@ -55,7 +55,7 @@ If you also want wholesale inquiries or custom bag orders emailed straight to yo
 ### Fast Alternative: Netlify Drop (Drag-and-Drop)
 1. Go to [app.netlify.com/drop](https://app.netlify.com/drop) and sign in with a free account.
 2. Drag this `site/` folder onto the page.
-3. Wait about 15 seconds — your site is live with free HTTPS.
+3. Wait about 15 seconds. Your site goes live with free HTTPS.
 
 ### Connect Your Own Domain (`yourroastery.com`)
 1. Buy your domain at Cloudflare Registrar, Namecheap, or Porkbun (usually ~$10–$12/year).
