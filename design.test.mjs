@@ -30,6 +30,7 @@ test('landing additions extend three-tier tokens and reduced-motion rules', () =
   assert.match(read('landing.css'), /prefers-reduced-motion/);
   assert.match(read('landing-tokens.css'), /--hero-film-ratio/);
   assert.doesNotMatch(read('landing.css'), /#[0-9a-f]{3,8}\b|font-family:\s*["']/i);
+  assert.doesNotMatch(read('research/styles.css'), /#[0-9a-f]{3,8}\b|font-family:\s*["']/i);
 });
 
 test('editorial caption spacing and headline wrapping survive narrow screens', () => {

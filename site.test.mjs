@@ -27,16 +27,33 @@ test('bottom directory has every inventoried public repo and upstream fork credi
 test('full corrected paper preserves chapters, figures, and source credits', () => {
   const h=read('research/index.html');
   assert.equal((h.match(/<figure>/g)||[]).length,25);
-  for(const term of ['Matt Pocock','Robert C. Martin','Uncle Bob','Executive Team','Wolf Pack','BUCKS','HydraAgent','References'])assert.ok(h.includes(term),term);
+  for(const term of ['Matt Pocock','Robert C. Martin','Uncle Bob','Executive Team','the Pack','BUCKS','HydraAgent','References'])assert.ok(h.includes(term),term);
   assert.match(h,/href="\.\.\/#public-projects"/);
   assert.doesNotMatch(h,/Final narrator approval has not yet been issued/);
   for(const match of h.matchAll(/<img[^>]*src="([^"]+)"/g))assert.ok(existsSync(new URL('research/'+match[1],import.meta.url)),match[1]);
 });
-test('public pages have no executable app or operator-only data links', () => {
-  for(const page of ['index.html','research/index.html','hydra/index.html']){
+test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 engineering receipts', () => {
+  const h=read('research/index.html');
+  assert.match(h, /id="custom-models"/);
+  for (const required of [
+    'Dory 2.0 4B R7', 'Ornith 1.0 35B R3', 'K-Model 80B R1', 'PunchIR',
+    'Two-Track Segregation', 'max_stacked_adapters = 0', 'logits_to_keep=1',
+    '@triton.jit', 'Q6_G32', '4.08 ms', '766 tok/s', '32.2×', '4.07 min', '280.81', '8.73 s/pass',
+    '87.5%', '82.3%', '77.4%', '87.95%', '55.48 tok/s', '310.09 tok/s', '7/7', '3.63 GiB',
+    '86.6%', '82.9%', '90.07%', '90.8%', '25.45 tok/s', '39.09 tok/s', '6/7', '27.10 GiB', '32.0 GiB', '8.86 GiB', '96.3 min', '6.66×',
+    '1.40371', '0.25305', '80.0%', '75.0%', '95.73 tok/s', '35.79 GiB', '871.46 MiB',
+    'PROVEN', 'IN PROGRESS (Phase 2 evals)',
+  ]) {
+    assert.ok(h.includes(required), `research/index.html missing verified receipt term: ${required}`);
+  }
+});
+test('public pages and stylesheets have no executable app, private topology, secrets, or operator-only data links', () => {
+  for(const page of ['index.html','research/index.html','hydra/index.html','research/styles.css']){
     const h=read(page);
-    assert.doesNotMatch(h,/<script\b|<iframe\b|<form\b|operator_records|AUTHORITY_PROPOSAL|CANONICAL_LEDGER|file:\/\/|\/(?:opt|home|mnt)\//i);
-    assert.doesNotMatch(h,/\b(?:192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)\b/);
+    assert.doesNotMatch(h,/<script\b|<iframe\b|<form\b|operator_records|AUTHORITY_PROPOSAL|CANONICAL_LEDGER|file:\/\/|\/(?:opt|home|mnt)\/|[A-Z]:\\/i);
+    assert.doesNotMatch(h,/\b(?:192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)\b/);
+    assert.doesNotMatch(h,/\b(?:cuzzo-server|dude_4080|console_4090|desktop_4090|hydra_4080|gaming_5070|omarchy)\b/i);
+    assert.doesNotMatch(h,/\bWolf Pack\b|Co-Authored-By:|PRIVATE KEY|sk-[a-zA-Z0-9]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}/i);
   }
   assert.ok(existsSync(new URL('.nojekyll',import.meta.url)));
 });
