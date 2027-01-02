@@ -32,11 +32,14 @@ test('full corrected paper preserves chapters, figures, and source credits', () 
   assert.doesNotMatch(h,/Final narrator approval has not yet been issued/);
   for(const match of h.matchAll(/<img[^>]*src="([^"]+)"/g))assert.ok(existsSync(new URL('research/'+match[1],import.meta.url)),match[1]);
 });
-test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 engineering receipts', () => {
+test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 & R2 engineering receipts', () => {
+  const home=read('index.html');
+  assert.match(home, /K-Model 80B R2/);
   const h=read('research/index.html');
   assert.match(h, /id="custom-models"/);
+  assert.match(h, /id="kmodel-80b-r2-scorecard"/);
   for (const required of [
-    'Dory 2.0 4B R7', 'Ornith 1.0 35B R3', 'K-Model 80B R1', 'PunchIR',
+    'Dory 2.0 4B R7', 'Ornith 1.0 35B R3', 'K-Model 80B R1', 'K-Model 80B R2', 'PunchIR',
     'Two-Track Segregation', 'max_stacked_adapters = 0', 'logits_to_keep=1',
     '@triton.jit', 'Q6_G32', '4.08 ms', '766 tok/s', '32.2×', '4.07 min', '280.81', '8.73 s/pass',
     '87.5%', '82.3%', '77.4%', '87.95%', '55.48 tok/s', '310.09 tok/s', '7/7', '3.63 GiB',
@@ -44,6 +47,16 @@ test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 en
     '1.40371', '0.25305', '80.0%', '75.0%', '95.73 tok/s', '35.79 GiB', '871.46 MiB',
     '92.1%', '93.3%', '+1.2 pts', '89.6%', '89.0%', '+80.0 pts', '91.74%', '95.15%', '91.28%',
     '79.11%', '84.89%', '87.05%', '74.68%', '81.77%', '84.05%', '3.86 BPW', '843', 'self-on-policy',
+    'smaller_model_on_policy_rows = 0', '3,698',
+    '85.0%', '34/40', '+85.0 pts', '+5.0 pts',
+    '92.27%', '+0.53 pts', '+0.99 pts',
+    '94.69%', '+3.41 pts',
+    '78.93%', '+4.25 pts',
+    '84.65%', '+2.88 pts',
+    '81.89%', '86.93%',
+    '83.3%', '10/12', '+8.3 pts',
+    '1.36562', '0.24795',
+    'Qwen3-Coder-Next-BACKS-R2-UD-IQ4_XS.gguf', '121.8–128.0 tok/s',
     'PROVEN',
   ]) {
     assert.ok(h.includes(required), `research/index.html missing verified receipt term: ${required}`);
@@ -53,7 +66,7 @@ test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 en
 test('public pages and stylesheets have no executable app, private topology, secrets, or operator-only data links', () => {
   for(const page of ['index.html','research/index.html','hydra/index.html','research/styles.css']){
     const h=read(page);
-    assert.doesNotMatch(h,/<script\b|<iframe\b|<form\b|operator_records|AUTHORITY_PROPOSAL|CANONICAL_LEDGER|file:\/\/|\/(?:opt|home|mnt)\/|[A-Z]:\\/i);
+    assert.doesNotMatch(h,/<script\b|<iframe\b|<form\b|operator_records|AUTHORITY_PROPOSAL|CANONICAL_LEDGER|file:\/\/|\/(?:opt|home|mnt|content)\/|[A-Z]:\\/i);
     assert.doesNotMatch(h,/\b(?:192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)\b/);
     assert.doesNotMatch(h,/\b(?:cuzzo-server|dude_4080|console_4090|desktop_4090|hydra_4080|gaming_5070|omarchy)\b/i);
     assert.doesNotMatch(h,/\bWolf Pack\b|Co-Authored-By:|PRIVATE KEY|sk-[a-zA-Z0-9]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}/i);
