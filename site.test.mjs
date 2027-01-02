@@ -42,10 +42,13 @@ test('research page publishes verified Dory R7, Ornith R3, and K-Model 80B R1 en
     '87.5%', '82.3%', '77.4%', '87.95%', '55.48 tok/s', '310.09 tok/s', '7/7', '3.63 GiB',
     '86.6%', '82.9%', '90.07%', '90.8%', '25.45 tok/s', '39.09 tok/s', '6/7', '27.10 GiB', '32.0 GiB', '8.86 GiB', '96.3 min', '6.66×',
     '1.40371', '0.25305', '80.0%', '75.0%', '95.73 tok/s', '35.79 GiB', '871.46 MiB',
-    'PROVEN', 'IN PROGRESS (Phase 2 evals)',
+    '92.1%', '93.3%', '+1.2 pts', '89.6%', '89.0%', '+80.0 pts', '91.74%', '95.15%', '91.28%',
+    '79.11%', '84.89%', '87.05%', '74.68%', '81.77%', '84.05%', '3.86 BPW', '843', 'self-on-policy',
+    'PROVEN',
   ]) {
     assert.ok(h.includes(required), `research/index.html missing verified receipt term: ${required}`);
   }
+  assert.doesNotMatch(h, /IN PROGRESS \(Phase 2 evals\)|IN PROGRESS \(quantizing UD-IQ4_XS\)/);
 });
 test('public pages and stylesheets have no executable app, private topology, secrets, or operator-only data links', () => {
   for(const page of ['index.html','research/index.html','hydra/index.html','research/styles.css']){
